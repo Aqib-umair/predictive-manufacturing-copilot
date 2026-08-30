@@ -34,9 +34,9 @@ export default function RootLayout({
       <body className="text-on-background bg-background font-body-md antialiased overflow-x-hidden min-h-screen flex">
         <SimulationProvider>
           <SideNavBar />
-          <div className="flex-1 flex flex-col md:ml-60 min-h-screen">
+          <div className="flex-1 flex flex-col md:ml-60 min-h-screen w-full min-w-0">
             <TopAppBar />
-            <main className="flex-1 p-grid-margin overflow-y-auto">{children}</main>
+            <main className="flex-1 p-3 sm:p-4 md:p-6 lg:p-grid-margin overflow-y-auto w-full min-w-0">{children}</main>
           </div>
           <DemoModeModal />
           <StationDrawer />

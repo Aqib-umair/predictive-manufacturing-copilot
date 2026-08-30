@@ -26,6 +26,8 @@ interface SimulationContextType {
   setIsDrawerOpen: (open: boolean) => void;
   isDemoModeOpen: boolean;
   setIsDemoModeOpen: (open: boolean) => void;
+  isMobileNavOpen: boolean;
+  setIsMobileNavOpen: (open: boolean) => void;
   demoStep: number;
   setDemoStep: (step: number) => void;
   nextDemoStep: () => void;
@@ -49,6 +51,7 @@ export function SimulationProvider({ children }: { children: React.ReactNode }) 
   const [selectedStationId, setSelectedStationId] = useState<string>('S18');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const [isDemoModeOpen, setIsDemoModeOpen] = useState<boolean>(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState<boolean>(false);
   const [demoStep, setDemoStep] = useState<number>(0);
   const [lastUpdatedSecondsAgo, setLastUpdatedSecondsAgo] = useState<number>(0);
 
@@ -197,6 +200,8 @@ export function SimulationProvider({ children }: { children: React.ReactNode }) 
         setIsDrawerOpen,
         isDemoModeOpen,
         setIsDemoModeOpen,
+        isMobileNavOpen,
+        setIsMobileNavOpen,
         demoStep,
         setDemoStep,
         nextDemoStep,

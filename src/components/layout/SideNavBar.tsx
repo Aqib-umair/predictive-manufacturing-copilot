@@ -25,27 +25,13 @@ const NAV_ITEMS: NavItem[] = [
 
 export const SideNavBar: React.FC = () => {
   const pathname = usePathname();
-  const { setIsDemoModeOpen, state } = useSimulation();
+  const { setIsDemoModeOpen, state, isMobileNavOpen, setIsMobileNavOpen } = useSimulation();
 
   const isCritical = state.criticalStationsCount > 0;
 
-  return (
-    <nav className="fixed left-0 top-0 h-full w-60 bg-slate-deep shadow-md flex flex-col py-6 px-4 z-50 transition-all duration-200 ease-in-out md:flex hidden">
-      {/* Brand Header */}
-      <div className="mb-stack-lg flex items-center gap-3 px-2">
-        <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-white font-bold">
-          <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
-            precision_manufacturing
-          </span>
-        </div>
-        <div>
-          <h1 className="font-headline-sm text-headline-sm font-bold text-white leading-tight">DigitalTwin.ai</h1>
-          <p className="font-body-sm text-body-sm text-slate-400">V-Series Assembly</p>
-        </div>
-      </div>
-
-      {/* Navigation List */}
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5">
+  const renderNavLinks = () => (
+    <>
+      <div className="flex-1 overflow-y-auto no-scrollbar space-y-1.5 py-2">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
 
@@ -53,7 +39,8 @@ export const SideNavBar: React.FC = () => {
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center justify-between px-3 py-2 rounded-lg font-body-sm text-body-sm transition-colors duration-200 ease-in-out ${
+              onClick={() => setIsMobileNavOpen(false)}
+              className={`flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-lg font-body-sm text-body-sm transition-colors duration-200 ease-in-out ${
                 isActive
                   ? 'text-on-secondary-container bg-secondary-container font-bold shadow-sm'
                   : 'text-on-primary-container font-medium hover:bg-on-primary-fixed-variant hover:text-white'
@@ -84,8 +71,11 @@ export const SideNavBar: React.FC = () => {
         {/* Demo Mode Button */}
         <div className="pt-3">
           <button
-            onClick={() => setIsDemoModeOpen(true)}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-r from-status-recommended to-secondary-container text-white font-bold text-xs shadow-sm hover:opacity-95 transition-opacity"
+            onClick={() => {
+              setIsMobileNavOpen(false);
+              setIsDemoModeOpen(true);
+            }}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg bg-gradient-to-r from-status-recommended to-secondary-container text-white font-bold text-xs shadow-sm hover:opacity-95 transition-opacity"
           >
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>
               play_circle
@@ -107,19 +97,20 @@ export const SideNavBar: React.FC = () => {
           </div>
           <div className="flex items-center justify-between text-[10px] text-slate-400 mt-0.5">
             <span>Scenario:</span>
-            <span className="text-slate-200 font-medium truncate max-w-[90px]">{state.currentScenario}</span>
+            <span className="text-slate-200 font-medium truncate max-w-[120px]">{state.currentScenario}</span>
           </div>
         </div>
 
         <Link
           href="/simulation"
-          className="flex items-center gap-3 px-3 py-1.5 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant hover:text-white transition-colors duration-200 rounded-lg text-xs"
+          onClick={() => setIsMobileNavOpen(false)}
+          className="flex items-center gap-3 px-3 py-2 min-h-[44px] text-on-primary-container font-medium hover:bg-on-primary-fixed-variant hover:text-white transition-colors duration-200 rounded-lg text-xs"
         >
           <span className="material-symbols-outlined text-[18px]">settings</span>
           <span>Simulation Settings</span>
         </Link>
 
-        <div className="mt-3 flex items-center gap-3 px-2 pt-2">
+        <div className="mt-2 flex items-center gap-3 px-2 pt-2">
           <div className="w-8 h-8 rounded-full border border-slate-600 bg-slate-700 overflow-hidden flex items-center justify-center text-white font-bold text-xs shrink-0">
             JD
           </div>
@@ -129,6 +120,68 @@ export const SideNavBar: React.FC = () => {
           </div>
         </div>
       </div>
-    </nav>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Fixed SideNavBar */}
+      <nav className="fixed left-0 top-0 h-full w-60 bg-slate-deep shadow-md hidden md:flex flex-col py-6 px-4 z-50 transition-all duration-200 ease-in-out">
+        {/* Brand Header */}
+        <div className="mb-stack-lg flex items-center gap-3 px-2">
+          <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-white font-bold shrink-0">
+            <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+              precision_manufacturing
+            </span>
+          </div>
+          <div>
+            <h1 className="font-headline-sm text-headline-sm font-bold text-white leading-tight">DigitalTwin.ai</h1>
+            <p className="font-body-sm text-body-sm text-slate-400">V-Series Assembly</p>
+          </div>
+        </div>
+
+        {renderNavLinks()}
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {isMobileNavOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex">
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            onClick={() => setIsMobileNavOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Drawer Content */}
+          <div className="relative w-72 max-w-[85vw] bg-slate-deep shadow-2xl flex flex-col py-5 px-4 z-10 animate-in slide-in-from-left duration-200 h-full">
+            {/* Drawer Header with Close Button */}
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-700">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-white font-bold shrink-0">
+                  <span className="material-symbols-outlined text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    precision_manufacturing
+                  </span>
+                </div>
+                <div>
+                  <h2 className="font-bold text-sm text-white leading-tight">DigitalTwin.ai</h2>
+                  <p className="text-[10px] text-slate-400">V-Series Assembly</p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setIsMobileNavOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            {renderNavLinks()}
+          </div>
+        </div>
+      )}
+    </>
   );
 };

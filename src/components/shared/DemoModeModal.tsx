@@ -152,7 +152,7 @@ const DEMO_STEPS: StepInfo[] = [
 ];
 
 export const DemoModeModal: React.FC = () => {
-  const { isDemoModeOpen, setIsDemoModeOpen, demoStep, setDemoStep, nextDemoStep, prevDemoStep, state } =
+  const { isDemoModeOpen, setIsDemoModeOpen, demoStep, setDemoStep, nextDemoStep, prevDemoStep } =
     useSimulation();
 
   if (!isDemoModeOpen) return null;
@@ -160,67 +160,71 @@ export const DemoModeModal: React.FC = () => {
   const currentStep = DEMO_STEPS[demoStep] || DEMO_STEPS[0];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl max-w-2xl w-full p-6 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl max-w-2xl w-full p-4 sm:p-6 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
         {/* Ambient top glow */}
-        <div className="absolute -top-24 -right-24 w-60 h-60 bg-status-recommended/15 rounded-full blur-3xl"></div>
+        <div className="absolute -top-24 -right-24 w-60 h-60 bg-status-recommended/15 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Modal Header */}
-        <div className="flex justify-between items-start mb-4 relative z-10">
+        <div className="flex justify-between items-start mb-3 sm:mb-4 relative z-10 gap-2">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white uppercase tracking-wider">
-                Interactive Evaluator Tour
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
+              <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-primary text-white uppercase tracking-wider">
+                Evaluator Tour
               </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${currentStep.badgeColor}`}>
+              <span className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold border ${currentStep.badgeColor}`}>
                 {currentStep.badge}
               </span>
             </div>
-            <h2 className="font-headline-md text-headline-md font-bold text-primary">{currentStep.title}</h2>
+            <h2 className="font-headline-sm sm:font-headline-md text-headline-sm sm:text-headline-md font-bold text-primary">
+              {currentStep.title}
+            </h2>
           </div>
 
           <button
             onClick={() => setIsDemoModeOpen(false)}
-            className="p-1 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors"
+            aria-label="Close modal"
+            className="p-1.5 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center shrink-0"
           >
-            <span className="material-symbols-outlined">close</span>
+            <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
         {/* Step Progress Bar */}
-        <div className="grid grid-cols-8 gap-1.5 mb-5 relative z-10">
+        <div className="grid grid-cols-8 gap-1 sm:gap-1.5 mb-4 sm:mb-5 relative z-10">
           {DEMO_STEPS.map((s, idx) => (
             <button
               key={idx}
               onClick={() => setDemoStep(idx)}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-2 sm:h-2.5 rounded-full transition-all min-h-[8px] ${
                 idx === demoStep
-                  ? 'bg-status-recommended shadow-sm'
+                  ? 'bg-status-recommended shadow-sm ring-2 ring-status-recommended/30'
                   : idx < demoStep
                   ? 'bg-primary'
                   : 'bg-surface-container-high'
               }`}
               title={`Step ${idx + 1}: ${s.title}`}
+              aria-label={`Go to step ${idx + 1}`}
             />
           ))}
         </div>
 
         {/* Live Metrics Ribbon */}
-        <div className="grid grid-cols-3 gap-3 bg-surface-container-low border border-surface-variant rounded-xl p-3.5 mb-5 relative z-10">
+        <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2 sm:gap-3 bg-surface-container-low border border-surface-variant rounded-xl p-3 sm:p-3.5 mb-4 sm:mb-5 relative z-10">
           <div>
-            <div className="font-label-caps text-[10px] text-on-surface-variant uppercase">S18 Cycle Time</div>
-            <div className="font-data-mono text-base font-bold text-primary">
+            <div className="font-label-caps text-[9px] sm:text-[10px] text-on-surface-variant uppercase">S18 Cycle Time</div>
+            <div className="font-data-mono text-sm sm:text-base font-bold text-primary">
               {currentStep.cycleTime.toFixed(1)}s{' '}
-              <span className="text-xs text-status-watch">
+              <span className="text-[11px] text-status-watch font-normal">
                 ({currentStep.cycleTime > 58 ? `+${(currentStep.cycleTime - 58).toFixed(1)}s` : 'Nominal'})
               </span>
             </div>
           </div>
 
           <div>
-            <div className="font-label-caps text-[10px] text-on-surface-variant uppercase">Predicted Risk</div>
+            <div className="font-label-caps text-[9px] sm:text-[10px] text-on-surface-variant uppercase">Predicted Risk</div>
             <div
-              className={`font-data-mono text-base font-bold ${
+              className={`font-data-mono text-sm sm:text-base font-bold ${
                 currentStep.riskScore >= 75
                   ? 'text-status-critical'
                   : currentStep.riskScore >= 40
@@ -233,18 +237,20 @@ export const DemoModeModal: React.FC = () => {
           </div>
 
           <div>
-            <div className="font-label-caps text-[10px] text-on-surface-variant uppercase">Breach Horizon</div>
-            <div className="font-data-mono text-base font-bold text-primary">{currentStep.breachHorizon}</div>
+            <div className="font-label-caps text-[9px] sm:text-[10px] text-on-surface-variant uppercase">Breach Horizon</div>
+            <div className="font-data-mono text-sm sm:text-base font-bold text-primary">{currentStep.breachHorizon}</div>
           </div>
         </div>
 
         {/* Step Explanation */}
-        <div className="space-y-3 mb-6 relative z-10">
-          <p className="font-body-md text-body-md text-primary font-medium">{currentStep.summary}</p>
+        <div className="space-y-2.5 sm:space-y-3 mb-5 sm:mb-6 relative z-10">
+          <p className="font-body-sm sm:font-body-md text-body-sm sm:text-body-md text-primary font-medium leading-relaxed">
+            {currentStep.summary}
+          </p>
 
           <ul className="space-y-1.5">
             {currentStep.details.map((detail, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-body-sm text-on-surface-variant">
+              <li key={idx} className="flex items-start gap-2 text-xs sm:text-body-sm text-on-surface-variant leading-relaxed">
                 <span className="material-symbols-outlined text-[16px] text-status-recommended shrink-0 mt-0.5">
                   check_circle
                 </span>
@@ -255,12 +261,12 @@ export const DemoModeModal: React.FC = () => {
         </div>
 
         {/* Actions & Navigation Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-outline-variant relative z-10">
-          <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between pt-3 sm:pt-4 border-t border-outline-variant relative z-10 gap-2 sm:gap-4">
+          <div className="flex items-center gap-2">
             <button
               onClick={prevDemoStep}
               disabled={demoStep === 0}
-              className="px-3.5 py-1.5 rounded-lg border border-outline-variant text-sm font-medium hover:bg-surface-container disabled:opacity-40 transition-colors"
+              className="flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 min-h-[40px] rounded-lg border border-outline-variant text-xs sm:text-sm font-medium hover:bg-surface-container disabled:opacity-40 transition-colors text-center"
             >
               Previous
             </button>
@@ -268,7 +274,7 @@ export const DemoModeModal: React.FC = () => {
             <button
               onClick={nextDemoStep}
               disabled={demoStep === DEMO_STEPS.length - 1}
-              className="px-4 py-1.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-slate-deep disabled:opacity-40 transition-colors flex items-center gap-1"
+              className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 min-h-[40px] rounded-lg bg-primary text-white text-xs sm:text-sm font-bold hover:bg-slate-deep disabled:opacity-40 transition-colors flex items-center justify-center gap-1"
             >
               <span>Next Stage</span>
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -278,7 +284,7 @@ export const DemoModeModal: React.FC = () => {
           <Link
             href={currentStep.recommendedPage}
             onClick={() => setIsDemoModeOpen(false)}
-            className="px-4 py-1.5 rounded-lg bg-status-recommended text-white text-sm font-bold hover:bg-status-recommended/90 transition-colors flex items-center gap-1 shadow-sm"
+            className="w-full sm:w-auto px-4 py-2 min-h-[40px] rounded-lg bg-status-recommended text-white text-xs sm:text-sm font-bold hover:bg-status-recommended/90 transition-colors flex items-center justify-center gap-1 shadow-sm"
           >
             <span>{currentStep.pageLabel}</span>
             <span className="material-symbols-outlined text-sm">open_in_new</span>

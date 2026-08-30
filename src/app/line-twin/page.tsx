@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useSimulation } from '../../context/SimulationContext';
-import { Station, ZoneType } from '../../types/factory';
+import { ZoneType } from '../../types/factory';
 
 const ZONES: { id: ZoneType; title: string; color: string; desc: string }[] = [
   {
@@ -45,9 +45,9 @@ export default function LineTwinPage() {
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto pb-12">
+    <div className="max-w-[1600px] mx-auto pb-12 w-full">
       {/* Page Header */}
-      <div className="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="mb-4 sm:mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="font-label-caps text-xs text-secondary font-bold uppercase tracking-wider">
@@ -57,7 +57,9 @@ export default function LineTwinPage() {
               40 Stations Active
             </span>
           </div>
-          <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">Line Twin — Digital Factory</h1>
+          <h1 className="font-headline-sm sm:font-headline-lg text-headline-sm sm:text-headline-lg text-primary tracking-tight">
+            Line Twin — Digital Factory
+          </h1>
           <p className="font-body-md text-body-md text-on-surface-variant">
             High-fidelity digital twin monitoring telemetry, buffer saturation, and risk propagation across all assembly
             cells.
@@ -65,10 +67,10 @@ export default function LineTwinPage() {
         </div>
 
         {/* Zone Filters */}
-        <div className="flex gap-2 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant/60">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant/60">
           <button
             onClick={() => setSelectedZone('ALL')}
-            className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
+            className={`px-2.5 sm:px-3 py-1 min-h-[36px] rounded text-xs font-semibold transition-colors ${
               selectedZone === 'ALL' ? 'bg-primary text-white' : 'text-on-surface-variant hover:text-primary'
             }`}
           >
@@ -78,7 +80,7 @@ export default function LineTwinPage() {
             <button
               key={z}
               onClick={() => setSelectedZone(z)}
-              className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
+              className={`px-2.5 sm:px-3 py-1 min-h-[36px] rounded text-xs font-semibold transition-colors ${
                 selectedZone === z ? 'bg-primary text-white' : 'text-on-surface-variant hover:text-primary'
               }`}
             >
@@ -89,16 +91,16 @@ export default function LineTwinPage() {
       </div>
 
       {/* Assembly Zones */}
-      <div className="space-y-8">
+      <div className="space-y-4 sm:space-y-8">
         {ZONES.filter((z) => selectedZone === 'ALL' || z.id.startsWith(selectedZone)).map((zone) => {
           const stationsInZone = filteredStations(zone.id);
 
           return (
             <div
               key={zone.id}
-              className={`bg-surface-container-lowest border-t border-r border-b border-l-4 ${zone.color} border-surface-variant rounded-r-xl p-5 shadow-sm`}
+              className={`bg-surface-container-lowest border-t border-r border-b border-l-4 ${zone.color} border-surface-variant rounded-r-xl p-3 sm:p-5 shadow-sm`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-outline-variant/40 gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 sm:mb-4 border-b border-outline-variant/40 gap-2">
                 <div>
                   <h3 className="font-headline-sm text-headline-sm font-bold text-primary">{zone.title}</h3>
                   <p className="text-xs text-on-surface-variant">{zone.desc}</p>
@@ -111,7 +113,7 @@ export default function LineTwinPage() {
               </div>
 
               {/* Station Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {stationsInZone.map((station) => {
                   const isS18 = station.id === 'S18';
                   const isCritical = station.status === 'CRITICAL';
@@ -122,7 +124,7 @@ export default function LineTwinPage() {
                     <div
                       key={station.id}
                       onClick={() => handleStationSelect(station.id)}
-                      className={`relative bg-surface rounded-lg p-4 border transition-all duration-200 cursor-pointer hover:shadow-md ${
+                      className={`relative bg-surface rounded-lg p-3 sm:p-4 border transition-all duration-200 cursor-pointer hover:shadow-md ${
                         isCritical
                           ? 'border-2 border-status-critical shadow-sm bg-red-50/20'
                           : isPredicted
@@ -141,98 +143,109 @@ export default function LineTwinPage() {
                                 ? 'bg-status-critical text-white'
                                 : isPredicted
                                 ? 'bg-status-predicted text-white'
+                                : isWatch
+                                ? 'bg-status-watch text-white'
                                 : 'bg-surface-container text-primary'
                             }`}
                           >
                             {station.id}
                           </span>
-                          {station.sensorStatus === 'ESTIMATED' && (
-                            <span
-                              className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-status-inferred border border-status-inferred/30"
-                              title="Sensor Offline - Telemetry Inferred"
-                            >
-                              INFERRED
-                            </span>
-                          )}
+                          <span className="font-bold text-xs text-primary truncate max-w-[130px]">
+                            {station.name}
+                          </span>
                         </div>
 
+                        {/* Status tag */}
                         <span
                           className={`text-[10px] font-bold uppercase px-1.5 py-0.2 rounded ${
                             isCritical
-                              ? 'text-status-critical bg-red-100'
+                              ? 'bg-red-100 text-status-critical'
                               : isPredicted
-                              ? 'text-status-predicted bg-orange-100'
+                              ? 'bg-orange-100 text-status-predicted'
                               : isWatch
-                              ? 'text-status-watch bg-amber-100'
-                              : 'text-status-normal bg-emerald-100'
+                              ? 'bg-amber-100 text-status-watch'
+                              : 'text-status-normal'
                           }`}
                         >
                           {station.status}
                         </span>
                       </div>
 
-                      {/* Station Name */}
-                      <h4 className="font-body-md text-body-md font-semibold text-primary mb-3 line-clamp-1">
-                        {station.name}
-                      </h4>
-
-                      {/* Metrics Line */}
-                      <div className="grid grid-cols-2 gap-2 text-xs font-data-mono mb-3">
-                        <div>
-                          <span className="text-[10px] text-on-surface-variant block font-sans">Cycle Time</span>
-                          <span
-                            className={`font-bold ${
-                              station.currentCycleTime > station.cycleTimeLimit
-                                ? 'text-status-critical'
-                                : station.currentCycleTime > 59.0
-                                ? 'text-status-watch'
-                                : 'text-primary'
-                            }`}
-                          >
-                            {station.currentCycleTime.toFixed(1)}s
-                          </span>
+                      {/* Metrics: Cycle Time & Buffer */}
+                      <div className="space-y-2 mt-3">
+                        <div className="flex justify-between items-baseline">
+                          <span className="text-[11px] text-on-surface-variant">Cycle Time:</span>
+                          <div className="flex items-baseline gap-1">
+                            <span
+                              className={`font-data-mono font-bold text-sm ${
+                                station.currentCycleTime > station.cycleTimeLimit
+                                  ? 'text-status-critical'
+                                  : station.currentCycleTime > station.targetCycleTime
+                                  ? 'text-status-watch'
+                                  : 'text-primary'
+                              }`}
+                            >
+                              {station.currentCycleTime.toFixed(1)}s
+                            </span>
+                            <span className="text-[10px] text-on-surface-variant">/ {station.targetCycleTime.toFixed(0)}s</span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-[10px] text-on-surface-variant block font-sans">Risk Score</span>
+
+                        {/* Buffer capacity meter */}
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-[10px] font-data-mono text-on-surface-variant">
+                            <span>Buffer Saturation</span>
+                            <span
+                              className={station.bufferCapacityPercent > 80 ? 'text-status-critical font-bold' : ''}
+                            >
+                              {station.bufferCapacityPercent}%
+                            </span>
+                          </div>
+                          <div className="w-full bg-surface-container-high rounded-full h-1.5">
+                            <div
+                              className={`h-1.5 rounded-full ${
+                                station.bufferCapacityPercent > 85
+                                  ? 'bg-status-critical'
+                                  : station.bufferCapacityPercent > 65
+                                  ? 'bg-status-predicted'
+                                  : 'bg-secondary'
+                              }`}
+                              style={{ width: `${Math.min(100, station.bufferCapacityPercent)}%` }}
+                            ></div>
+                          </div>
+                        </div>
+
+                        {/* Bottom line: Risk & Sensor Tag */}
+                        <div className="flex justify-between items-center pt-2 border-t border-outline-variant/40 text-[10px] font-data-mono">
                           <span
                             className={`font-bold ${
-                              station.riskScore >= 75
+                              station.riskScore > 70
                                 ? 'text-status-critical'
-                                : station.riskScore >= 35
+                                : station.riskScore > 40
                                 ? 'text-status-predicted'
-                                : 'text-status-normal'
+                                : 'text-on-surface-variant'
                             }`}
                           >
-                            {station.riskScore}%
+                            Risk: {station.riskScore}%
                           </span>
+
+                          {station.sensorStatus === 'ESTIMATED' ? (
+                            <span className="text-status-inferred font-bold flex items-center gap-0.5">
+                              <span>✦ Inferred (78%)</span>
+                            </span>
+                          ) : (
+                            <span className="text-on-surface-variant flex items-center gap-0.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-status-normal"></span>
+                              <span>Sensors OK</span>
+                            </span>
+                          )}
                         </div>
                       </div>
 
-                      {/* Buffer bar */}
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[10px] text-on-surface-variant">
-                          <span>Buffer</span>
-                          <span className="font-data-mono">{station.bufferCapacityPercent}%</span>
-                        </div>
-                        <div className="w-full bg-surface-container-high rounded-full h-1">
-                          <div
-                            className={`h-1 rounded-full ${
-                              station.bufferCapacityPercent > 85
-                                ? 'bg-status-critical'
-                                : station.bufferCapacityPercent > 60
-                                ? 'bg-status-watch'
-                                : 'bg-status-normal'
-                            }`}
-                            style={{ width: `${station.bufferCapacityPercent}%` }}
-                          ></div>
-                        </div>
-                      </div>
-
-                      {/* Station 18 Anomaly Badge */}
-                      {isS18 && isCritical && (
-                        <div className="mt-3 pt-2 border-t border-status-critical/30 flex items-center gap-1 text-[11px] font-bold text-status-critical">
-                          <span className="material-symbols-outlined text-[14px]">warning</span>
-                          <span>Breach in ~{station.predictedBreachVehicles} vehicles</span>
+                      {/* S18 Highlight badge */}
+                      {isS18 && (
+                        <div className="absolute -top-2.5 -right-2 bg-status-critical text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-md animate-bounce">
+                          FOCUS CELL
                         </div>
                       )}
                     </div>

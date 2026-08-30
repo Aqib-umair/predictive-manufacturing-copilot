@@ -5,7 +5,7 @@ import { useSimulation } from '../../context/SimulationContext';
 import Link from 'next/link';
 
 export const StationDrawer: React.FC = () => {
-  const { isDrawerOpen, setIsDrawerOpen, selectedStation, setSelectedStationId } = useSimulation();
+  const { isDrawerOpen, setIsDrawerOpen, selectedStation } = useSimulation();
 
   if (!isDrawerOpen || !selectedStation) return null;
 
@@ -13,13 +13,13 @@ export const StationDrawer: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-sm transition-opacity">
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-surface-container-lowest border-l border-outline-variant shadow-2xl flex flex-col p-6 overflow-y-auto animate-in slide-in-from-right duration-300">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-full sm:max-w-md bg-surface-container-lowest border-l border-outline-variant shadow-2xl flex flex-col p-4 sm:p-6 overflow-y-auto animate-in slide-in-from-right duration-300">
           {/* Drawer Header */}
-          <div className="flex justify-between items-start pb-4 border-b border-outline-variant">
+          <div className="flex justify-between items-start pb-3 sm:pb-4 border-b border-outline-variant gap-2">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-data-mono font-bold text-sm bg-surface-container px-2 py-0.5 rounded text-primary">
+                <span className="font-data-mono font-bold text-xs sm:text-sm bg-surface-container px-2 py-0.5 rounded text-primary">
                   {selectedStation.id}
                 </span>
                 <span
@@ -42,26 +42,27 @@ export const StationDrawer: React.FC = () => {
 
             <button
               onClick={() => setIsDrawerOpen(false)}
-              className="p-1.5 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
+              aria-label="Close drawer"
+              className="p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
             >
-              <span className="material-symbols-outlined">close</span>
+              <span className="material-symbols-outlined text-[22px]">close</span>
             </button>
           </div>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 gap-3 my-5">
-            <div className="bg-surface-container-low border border-surface-variant rounded-lg p-3">
-              <span className="font-label-caps text-[10px] text-on-surface-variant uppercase">Current Cycle</span>
-              <div className="font-data-mono text-xl font-bold text-primary mt-1">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 my-4 sm:my-5">
+            <div className="bg-surface-container-low border border-surface-variant rounded-lg p-2.5 sm:p-3">
+              <span className="font-label-caps text-[9px] sm:text-[10px] text-on-surface-variant uppercase">Current Cycle</span>
+              <div className="font-data-mono text-lg sm:text-xl font-bold text-primary mt-1">
                 {selectedStation.currentCycleTime.toFixed(1)}s
               </div>
-              <span className="text-[11px] text-on-surface-variant">Limit: {selectedStation.cycleTimeLimit}s</span>
+              <span className="text-[10px] sm:text-[11px] text-on-surface-variant">Limit: {selectedStation.cycleTimeLimit}s</span>
             </div>
 
-            <div className="bg-surface-container-low border border-surface-variant rounded-lg p-3">
-              <span className="font-label-caps text-[10px] text-on-surface-variant uppercase">Risk Score</span>
+            <div className="bg-surface-container-low border border-surface-variant rounded-lg p-2.5 sm:p-3">
+              <span className="font-label-caps text-[9px] sm:text-[10px] text-on-surface-variant uppercase">Risk Score</span>
               <div
-                className={`font-data-mono text-xl font-bold mt-1 ${
+                className={`font-data-mono text-lg sm:text-xl font-bold mt-1 ${
                   selectedStation.riskScore >= 75
                     ? 'text-status-critical'
                     : selectedStation.riskScore >= 35
@@ -71,7 +72,7 @@ export const StationDrawer: React.FC = () => {
               >
                 {selectedStation.riskScore}%
               </div>
-              <span className="text-[11px] text-on-surface-variant">
+              <span className="text-[10px] sm:text-[11px] text-on-surface-variant truncate block">
                 {selectedStation.predictedBreachVehicles < 50
                   ? `Breach: ~${selectedStation.predictedBreachVehicles} veh`
                   : 'Stable'}
@@ -80,12 +81,12 @@ export const StationDrawer: React.FC = () => {
           </div>
 
           {/* Telemetry Readouts */}
-          <div className="space-y-4 mb-6">
+          <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
             <h4 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
               Live Sensor Telemetry
             </h4>
 
-            <div className="bg-surface border border-outline-variant/60 rounded-lg p-3.5 space-y-2.5 font-data-mono text-xs">
+            <div className="bg-surface border border-outline-variant/60 rounded-lg p-3 sm:p-3.5 space-y-2 sm:space-y-2.5 font-data-mono text-xs">
               <div className="flex justify-between items-center pb-2 border-b border-outline-variant/30">
                 <span className="text-on-surface-variant">Torque Reading:</span>
                 <span className="font-bold text-primary">{selectedStation.torqueNm} Nm</span>
@@ -112,7 +113,7 @@ export const StationDrawer: React.FC = () => {
           </div>
 
           {/* Direct vs Inferred Sensors */}
-          <div className="space-y-3 mb-6">
+          <div className="space-y-2.5 sm:space-y-3 mb-5 sm:mb-6">
             <h4 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
               Sensor Lineage & Integrity
             </h4>
@@ -128,7 +129,7 @@ export const StationDrawer: React.FC = () => {
                     {Math.round(selectedStation.sensorConfidence * 100)}% Conf
                   </span>
                 </div>
-                <p className="text-xs text-on-surface-variant">
+                <p className="text-xs text-on-surface-variant leading-relaxed">
                   {selectedStation.sensorUnavailableName || 'Physical sensor offline'} — condition inferred via
                   upstream/downstream correlation.
                 </p>
@@ -149,11 +150,11 @@ export const StationDrawer: React.FC = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-auto pt-4 border-t border-outline-variant space-y-2">
+          <div className="mt-auto pt-3 sm:pt-4 border-t border-outline-variant space-y-2">
             <Link
               href={`/station-intelligence?station=${selectedStation.id}`}
               onClick={() => setIsDrawerOpen(false)}
-              className="w-full py-2.5 bg-primary text-white font-bold text-sm rounded-lg hover:bg-slate-deep transition-colors flex items-center justify-center gap-2"
+              className="w-full py-2.5 min-h-[44px] bg-primary text-white font-bold text-xs sm:text-sm rounded-lg hover:bg-slate-deep transition-colors flex items-center justify-center gap-2"
             >
               <span>Deep Dive Station Intelligence</span>
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -163,7 +164,7 @@ export const StationDrawer: React.FC = () => {
               <Link
                 href="/recommendations"
                 onClick={() => setIsDrawerOpen(false)}
-                className="w-full py-2 bg-status-recommended text-white font-bold text-sm rounded-lg hover:bg-status-recommended/90 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-2.5 min-h-[44px] bg-status-recommended text-white font-bold text-xs sm:text-sm rounded-lg hover:bg-status-recommended/90 transition-colors flex items-center justify-center gap-2"
               >
                 <span>View AI Recommendations</span>
                 <span className="material-symbols-outlined text-sm">auto_awesome</span>

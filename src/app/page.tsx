@@ -5,7 +5,7 @@ import { useSimulation } from '../context/SimulationContext';
 import Link from 'next/link';
 
 export default function OverviewPage() {
-  const { state, setSelectedStationId, setIsDrawerOpen, executeSupervisorAction, setS18CycleTime } = useSimulation();
+  const { state, setSelectedStationId, setIsDrawerOpen, executeSupervisorAction } = useSimulation();
 
   const s18 = state.stations.find((s) => s.id === 'S18') || state.stations[0];
   const s18Cycle = s18.currentCycleTime;
@@ -17,31 +17,31 @@ export default function OverviewPage() {
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto pb-10">
+    <div className="max-w-[1600px] mx-auto pb-10 w-full">
       {/* Header Section */}
-      <div className="mb-stack-lg max-w-4xl flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="mb-4 sm:mb-stack-lg max-w-4xl flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="font-headline-lg text-headline-lg text-primary mb-stack-sm tracking-tight">
+          <h1 className="font-headline-sm sm:font-headline-lg text-headline-sm sm:text-headline-lg text-primary mb-1 sm:mb-stack-sm tracking-tight">
             Production Intelligence
           </h1>
-          <p className="font-body-lg text-body-lg text-on-surface-variant">
+          <p className="font-body-md sm:font-body-lg text-body-md sm:text-body-lg text-on-surface-variant">
             Understand the current condition of the vehicle assembly line and identify emerging risks early.
           </p>
         </div>
 
         {/* Live Scenario indicator */}
-        <div className="flex items-center gap-2">
-          <span className="font-label-caps text-xs text-on-surface-variant uppercase">Current Scenario:</span>
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-secondary-container/15 text-secondary border border-secondary/30">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="font-label-caps text-[10px] sm:text-xs text-on-surface-variant uppercase">Current Scenario:</span>
+          <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-secondary-container/15 text-secondary border border-secondary/30">
             {state.currentScenario.replace('_', ' ').toUpperCase()}
           </span>
         </div>
       </div>
 
-      {/* 1. Key Numbers (Bento Grid Style) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-stack-lg">
+      {/* 1. Key Numbers (Bento Grid Style) - 1 col on <375px, 2 col on mobile/tablet, 4 col on desktop */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-gutter mb-4 sm:mb-stack-lg">
         {/* Card 1: Vehicles Produced */}
-        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200 shadow-sm">
+        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md hover:border-primary transition-colors duration-200 shadow-sm">
           <div className="flex justify-between items-start mb-2">
             <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
               Vehicles Produced
@@ -57,7 +57,7 @@ export default function OverviewPage() {
         </div>
 
         {/* Card 2: Line Efficiency */}
-        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200 shadow-sm">
+        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md hover:border-primary transition-colors duration-200 shadow-sm">
           <div className="flex justify-between items-start mb-2">
             <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
               Line Efficiency
@@ -83,7 +83,7 @@ export default function OverviewPage() {
         </div>
 
         {/* Card 3: Predicted Issues */}
-        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200 shadow-sm bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+        <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md hover:border-primary transition-colors duration-200 shadow-sm bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
           <div className="flex justify-between items-start mb-2">
             <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
               Predicted Issues
@@ -98,7 +98,7 @@ export default function OverviewPage() {
 
         {/* Card 4: Critical Stations */}
         <div
-          className={`rounded-lg p-stack-md shadow-sm transition-colors ${
+          className={`rounded-lg p-3 sm:p-stack-md shadow-sm transition-colors ${
             state.criticalStationsCount > 0
               ? 'bg-status-critical text-on-error'
               : 'bg-surface-container-lowest border border-surface-variant'
@@ -138,8 +138,8 @@ export default function OverviewPage() {
       </div>
 
       {/* 2. Live Assembly Line (Topology visualization) */}
-      <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md mb-stack-lg shadow-sm">
-        <div className="flex justify-between items-center mb-stack-md">
+      <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md mb-4 sm:mb-stack-lg shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 sm:mb-stack-md gap-2">
           <div>
             <h2 className="font-headline-sm text-headline-sm font-semibold text-primary">
               Live Assembly Line Topology
@@ -148,7 +148,7 @@ export default function OverviewPage() {
               Click any station to open telemetry inspection panel
             </p>
           </div>
-          <div className="flex gap-4 font-label-caps text-label-caps text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-label-caps text-[10px] sm:text-label-caps text-on-surface-variant">
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-status-normal"></span> Normal
             </span>
@@ -164,28 +164,26 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        <div className="relative w-full overflow-x-auto pb-4 pt-2 no-scrollbar">
-          <div className="flex min-w-max px-4 items-center">
+        {/* Scrollable container with mobile indicator */}
+        <div className="relative w-full overflow-x-auto pb-4 pt-2 no-scrollbar scroll-smooth">
+          <div className="flex min-w-max px-2 sm:px-4 items-center">
             {/* Block 1: Normal Stamping */}
-            <div className="flex gap-10 mr-10 relative group">
+            <div className="flex gap-8 sm:gap-10 mr-8 sm:mr-10 relative group">
               <div className="absolute inset-0 bg-status-normal/5 rounded-full -m-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              {['S01', 'S02', 'S03', 'S04'].map((id) => {
-                const st = state.stations.find((s) => s.id === id);
-                return (
-                  <div
-                    key={id}
-                    onClick={() => handleStationClick(id)}
-                    className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform"
-                  >
-                    <div className="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
-                    <span className="font-data-mono text-data-mono text-on-surface-variant text-[10px]">{id}</span>
-                  </div>
-                );
-              })}
+              {['S01', 'S02', 'S03', 'S04'].map((id) => (
+                <div
+                  key={id}
+                  onClick={() => handleStationClick(id)}
+                  className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform min-w-[32px]"
+                >
+                  <div className="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+                  <span className="font-data-mono text-data-mono text-on-surface-variant text-[10px]">{id}</span>
+                </div>
+              ))}
             </div>
 
             {/* Block 2: Watch Zone S11 - S14 */}
-            <div className="flex gap-10 mr-10 relative group">
+            <div className="flex gap-8 sm:gap-10 mr-8 sm:mr-10 relative group">
               <div className="absolute inset-0 bg-status-watch/5 rounded-full -m-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
               {['S11', 'S12', 'S13', 'S14'].map((id) => {
                 const st = state.stations.find((s) => s.id === id);
@@ -196,7 +194,7 @@ export default function OverviewPage() {
                   <div
                     key={id}
                     onClick={() => handleStationClick(id)}
-                    className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform"
+                    className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform min-w-[32px]"
                   >
                     <div
                       className={`w-6 h-6 rounded-full station-dot flex items-center justify-center ${
@@ -220,13 +218,13 @@ export default function OverviewPage() {
             </div>
 
             {/* Block 3: Predicted / Critical Zone S17, S18, S19 */}
-            <div className="flex gap-10 mr-10 relative group items-center">
+            <div className="flex gap-8 sm:gap-10 mr-8 sm:mr-10 relative group items-center">
               <div className="absolute inset-0 bg-status-predicted/5 rounded-lg -m-4 opacity-100 border border-status-predicted/20 border-dashed"></div>
 
               {/* S17: Predicted */}
               <div
                 onClick={() => handleStationClick('S17')}
-                className="station-node flex flex-col items-center gap-2 cursor-pointer z-10 hover:scale-110 transition-transform"
+                className="station-node flex flex-col items-center gap-2 cursor-pointer z-10 hover:scale-110 transition-transform min-w-[32px]"
               >
                 <div className="w-8 h-8 rounded-full border-2 border-status-predicted bg-surface-container-lowest station-dot flex items-center justify-center">
                   <div className="w-3 h-3 rounded-full bg-status-predicted animate-pulse"></div>
@@ -237,7 +235,7 @@ export default function OverviewPage() {
               {/* S18: CRITICAL FOCUS NODE WITH RIPPLE */}
               <div
                 onClick={() => handleStationClick('S18')}
-                className="station-node flex flex-col items-center gap-2 cursor-pointer z-20 scale-125 mx-2"
+                className="station-node flex flex-col items-center gap-2 cursor-pointer z-20 scale-125 mx-2 min-w-[36px]"
               >
                 <div className="w-10 h-10 rounded-full bg-status-critical text-on-error station-dot flex items-center justify-center shadow-[0_0_15px_rgba(225,29,72,0.6)] ring-4 ring-status-critical/30 relative">
                   <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -253,7 +251,7 @@ export default function OverviewPage() {
               {/* S19: Normal */}
               <div
                 onClick={() => handleStationClick('S19')}
-                className="station-node flex flex-col items-center gap-2 cursor-pointer z-10 hover:scale-110 transition-transform"
+                className="station-node flex flex-col items-center gap-2 cursor-pointer z-10 hover:scale-110 transition-transform min-w-[32px]"
               >
                 <div className="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
                 <span className="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S19</span>
@@ -261,7 +259,7 @@ export default function OverviewPage() {
             </div>
 
             {/* Block 4: Downstream & Final Inspection */}
-            <div className="flex gap-10 relative group">
+            <div className="flex gap-8 sm:gap-10 relative group">
               {['S20', 'S23', 'S25', 'S31', 'S38', 'S39', 'S40'].map((id) => {
                 const st = state.stations.find((s) => s.id === id);
                 const isWatch = st?.status === 'WATCH';
@@ -271,7 +269,7 @@ export default function OverviewPage() {
                   <div
                     key={id}
                     onClick={() => handleStationClick(id)}
-                    className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform"
+                    className="station-node flex flex-col items-center gap-2 cursor-pointer hover:scale-110 transition-transform min-w-[32px]"
                   >
                     <div
                       className={`w-6 h-6 rounded-full station-dot flex items-center justify-center ${
@@ -301,14 +299,20 @@ export default function OverviewPage() {
             </div>
           </div>
         </div>
+
+        {/* Mobile Swipe Hint */}
+        <div className="text-[11px] text-on-surface-variant/80 md:hidden flex items-center justify-center gap-1 pt-1 border-t border-outline-variant/30 font-medium">
+          <span className="material-symbols-outlined text-[14px]">swipe</span>
+          <span>Scroll horizontally to inspect all 40 assembly stations</span>
+        </div>
       </div>
 
       {/* Two Column Layout for Details */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-gutter">
         {/* Left Column: Top Risk Alert & Why? */}
-        <div className="lg:col-span-1 flex flex-col gap-gutter">
+        <div className="lg:col-span-1 flex flex-col gap-3 sm:gap-gutter">
           {/* 3. Top Risk Alert (Glassmorphism inspired card) */}
-          <div className="bg-surface-container-lowest border-l-4 border-l-status-predicted border-t border-r border-b border-surface-variant rounded-r-lg p-stack-md shadow-sm relative overflow-hidden">
+          <div className="bg-surface-container-lowest border-l-4 border-l-status-predicted border-t border-r border-b border-surface-variant rounded-r-lg p-3 sm:p-stack-md shadow-sm relative overflow-hidden">
             {/* Ambient glow */}
             <div className="absolute -right-10 -top-10 w-32 h-32 bg-status-predicted/10 rounded-full blur-2xl"></div>
 
@@ -327,7 +331,7 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mt-4 mb-4 relative z-10">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-4 mb-4 relative z-10">
               <div>
                 <div className="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">
                   Current Cycle Time
@@ -352,7 +356,7 @@ export default function OverviewPage() {
             {/* Quick Station Deep Dive Link */}
             <Link
               href="/station-intelligence"
-              className="relative z-10 text-xs font-bold text-secondary hover:underline flex items-center gap-1 mt-2"
+              className="relative z-10 text-xs font-bold text-secondary hover:underline flex items-center gap-1 mt-2 min-h-[36px]"
             >
               <span>View Full Station 18 Intelligence Analysis</span>
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -360,11 +364,11 @@ export default function OverviewPage() {
           </div>
 
           {/* 4. Why? (Risk Contributors) */}
-          <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md flex-1 shadow-sm">
-            <h4 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">
+          <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md flex-1 shadow-sm">
+            <h4 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-3 sm:mb-4 border-b border-outline-variant pb-2">
               Primary Risk Contributors
             </h4>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {/* Contributor 1 */}
               <div>
                 <div className="flex justify-between text-body-sm font-body-sm mb-1">
@@ -399,18 +403,18 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-outline-variant text-[11px] text-on-surface-variant flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[16px] text-secondary">info</span>
+            <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-outline-variant text-[11px] text-on-surface-variant flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[16px] text-secondary shrink-0">info</span>
               <span>Weights derived from dynamic simulation regression model.</span>
             </div>
           </div>
         </div>
 
         {/* Right Column: Timeline & Action */}
-        <div className="lg:col-span-2 flex flex-col gap-gutter">
+        <div className="lg:col-span-2 flex flex-col gap-3 sm:gap-gutter">
           {/* 5. Prediction Timeline Chart */}
-          <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md flex-1 shadow-sm">
-            <div className="flex justify-between items-center mb-6">
+          <div className="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 sm:p-stack-md flex-1 shadow-sm overflow-hidden">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 gap-2">
               <div>
                 <h3 className="font-headline-sm text-headline-sm font-semibold text-primary">
                   Cycle Time Prediction Timeline (S18)
@@ -419,13 +423,13 @@ export default function OverviewPage() {
                   Real-time trend trajectory extrapolated from simulated vehicle history
                 </p>
               </div>
-              <span className="px-2.5 py-1 bg-surface-container-high rounded text-[11px] font-data-mono text-on-surface-variant border border-outline-variant font-bold">
+              <span className="px-2.5 py-1 bg-surface-container-high rounded text-[11px] font-data-mono text-on-surface-variant border border-outline-variant font-bold shrink-0">
                 Threshold Limit: {s18.cycleTimeLimit.toFixed(1)}s
               </span>
             </div>
 
             {/* Precise Industrial Chart Visualizer */}
-            <div className="relative h-48 w-full border-b border-l border-outline-variant/50 ml-4 mb-6">
+            <div className="relative h-44 sm:h-48 w-full border-b border-l border-outline-variant/50 ml-4 mb-4 sm:mb-6">
               {/* Y-axis labels */}
               <div className="absolute -left-6 top-0 font-data-mono text-[10px] text-on-surface-variant">64s</div>
               <div className="absolute -left-6 top-1/2 -translate-y-1/2 font-data-mono text-[10px] text-on-surface-variant">
@@ -479,17 +483,17 @@ export default function OverviewPage() {
             </div>
 
             {/* X-axis labels / Context */}
-            <div className="flex justify-between items-center ml-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center ml-4 gap-2">
               <div className="text-[11px] font-body-sm text-on-surface-variant flex items-center gap-1.5">
                 <div className="w-3 h-0.5 bg-status-inferred"></div> Past 20 Vehicles (Measured)
               </div>
-              <div className="flex flex-col items-end">
-                <div className="text-[11px] font-body-sm text-on-surface-variant flex items-center gap-1.5 mb-1">
+              <div className="flex flex-wrap sm:flex-col items-start sm:items-end gap-1">
+                <div className="text-[11px] font-body-sm text-on-surface-variant flex items-center gap-1.5">
                   <div className="w-3 h-0.5 bg-status-predicted border-b border-dashed border-status-predicted"></div>{' '}
                   Predicted Trajectory
                 </div>
                 <div className="bg-status-critical/10 text-status-critical border border-status-critical/20 px-2 py-0.5 rounded text-[11px] font-bold inline-flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px]">warning</span> Breach Horizon: ~
+                  <span className="material-symbols-outlined text-[14px]">warning</span> Breach: ~
                   {s18.predictedBreachVehicles} vehicles
                 </div>
               </div>
@@ -497,18 +501,18 @@ export default function OverviewPage() {
           </div>
 
           {/* 6. Recommended Action (AI Driven) */}
-          <div className="bg-surface-container-lowest border border-status-recommended/30 rounded-lg p-stack-md flex flex-col sm:flex-row items-start sm:items-center justify-between shadow-[0_4px_20px_rgba(6,182,212,0.08)] gap-4">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-status-recommended/10 flex items-center justify-center flex-shrink-0 mt-1">
+          <div className="bg-surface-container-lowest border border-status-recommended/30 rounded-lg p-3 sm:p-stack-md flex flex-col sm:flex-row items-start sm:items-center justify-between shadow-[0_4px_20px_rgba(6,182,212,0.08)] gap-4">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-status-recommended/10 flex items-center justify-center shrink-0 mt-0.5">
                 <span
-                  className="material-symbols-outlined text-status-recommended"
+                  className="material-symbols-outlined text-status-recommended text-lg sm:text-xl"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   auto_awesome
                 </span>
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <h4 className="font-label-caps text-label-caps text-status-recommended uppercase tracking-wider font-bold">
                     AI Recommended Action
                   </h4>
@@ -526,16 +530,17 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 w-full sm:w-auto flex-shrink-0">
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-2 w-full sm:w-auto shrink-0">
               <button
                 onClick={() => executeSupervisorAction('REC-001', 'Dispatch Maintenance')}
-                className="px-4 py-2 bg-status-recommended text-white font-body-sm text-body-sm font-semibold rounded hover:bg-status-recommended/90 transition-colors shadow-sm whitespace-nowrap text-center"
+                className="px-4 py-2.5 min-h-[44px] bg-status-recommended text-white font-body-sm text-body-sm font-semibold rounded-lg hover:bg-status-recommended/90 transition-colors shadow-sm whitespace-nowrap text-center flex items-center justify-center gap-1"
               >
-                Dispatch Maintenance
+                <span className="material-symbols-outlined text-base">engineering</span>
+                <span>Dispatch Maintenance</span>
               </button>
               <Link
                 href="/root-cause"
-                className="px-4 py-2 border border-outline-variant text-primary font-body-sm text-body-sm font-medium rounded hover:bg-surface-container-low transition-colors whitespace-nowrap text-center"
+                className="px-4 py-2 min-h-[40px] border border-outline-variant text-primary font-body-sm text-body-sm font-medium rounded-lg hover:bg-surface-container-low transition-colors whitespace-nowrap text-center flex items-center justify-center"
               >
                 View Investigation Path
               </Link>
