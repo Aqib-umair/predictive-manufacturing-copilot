@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Station Intelligence - S18 Door Assembly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#000000",
+                        "status-watch": "#F59E0B",
+                        "on-primary-fixed": "#131b2e",
+                        "on-surface-variant": "#45464d",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-container": "#2170e4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "status-predicted": "#F97316",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "status-inferred": "#6366F1",
+                        "primary-container": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "outline": "#76777d",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-container": "#fefcff",
+                        "surface-tint": "#565e74",
+                        "on-secondary-fixed": "#001a42",
+                        "inverse-primary": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "tertiary-container": "#271901",
+                        "status-recommended": "#06B6D4",
+                        "background": "#f7f9fb",
+                        "status-critical": "#E11D48",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#0058be",
+                        "slate-deep": "#1E293B",
+                        "status-normal": "#10B981",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#98805d",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "grid-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .stroke-thin { stroke-width: 1.5px; }
+        .ambient-shadow { box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.08); }
+        .grid-chart-bg { background-image: linear-gradient(to right, #F1F5F9 1px, transparent 1px), linear-gradient(to bottom, #F1F5F9 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full font-body-md overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-60 bg-slate-deep dark:bg-primary-container flex flex-col py-6 px-4 shadow-md z-50">
+<div class="mb-8 px-2">
+<h1 class="font-headline-sm text-headline-sm font-bold text-white tracking-tight">Precision Intelligence</h1>
+<p class="font-body-sm text-body-sm text-slate-400 mt-1">V-Series Assembly</p>
+</div>
+<div class="flex-1 flex flex-col space-y-2">
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="precision_manufacturing">precision_manufacturing</span>
+                Line Twin
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-secondary-container bg-secondary-container font-bold transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="analytics">analytics</span>
+                Station Intelligence
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="error">error</span>
+                Defect Intelligence
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="troubleshoot">troubleshoot</span>
+                Root Cause
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+                Recommendations
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="model_training">model_training</span>
+                Simulation
+            </a>
+</div>
+<div class="mt-auto border-t border-slate-700 pt-4 flex flex-col space-y-2">
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="help_center">help_center</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-60 flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-grid-margin w-full shrink-0 z-40 relative">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-primary-fixed tracking-tight">Industrial Intelligence</h2>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container/10 text-secondary-container border border-secondary-container/20">Simulated Data</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative hidden lg:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-status-inferred focus:border-transparent transition-all" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center space-x-4 text-on-surface-variant">
+<button class="hover:text-primary transition-opacity cursor-pointer active:opacity-70 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-status-critical rounded-full border border-surface"></span>
+</button>
+<button class="hover:text-primary transition-opacity cursor-pointer active:opacity-70 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]" data-icon="wifi">wifi</span>
+</button>
+<button class="hover:text-primary transition-opacity cursor-pointer active:opacity-70 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]" data-icon="sensors">sensors</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden ml-2 cursor-pointer hover:border-primary transition-colors">
+<img alt="Manager Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a female industrial engineering manager in her 40s. She is wearing a hard hat and safety glasses, looking confidently at the camera. The lighting is bright and modern, set against a blurred background of a clean, high-tech automotive assembly plant. The overall mood is authoritative and precise, fitting a modern industrial intelligence dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZg_ksy8UHGaSMSvNrJErLJPsKmPEceisLJjqUsZlYCSuLq2oeO8XpuXSIbk4Xrz1knCQXmKvkW4Co_AbxNoTDvEZdmETvD7lk1K350EVaaf-nEBe08moyqLZiNg4F5IUf_K5LYI-M-s7wb0LeKeV9Yhd_d1lSzQZhTrjwtkgV5fGn0759cDklHdO34zJJT_z9ur2C2O40mZTe1Ns8ja4mi9cDHeT9ptaMSRZEoQdMHXxiHXo9A4k"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<main class="flex-1 overflow-y-auto p-grid-margin bg-background flex flex-col">
+<!-- Header Section -->
+<div class="mb-stack-lg flex flex-col md:flex-row justify-between items-start md:items-end gap-4 shrink-0">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Station Intelligence - S18 Door Assembly</h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+                        Line 3 • Zone B • Active Production
+                    </p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm font-medium hover:border-primary transition-colors flex items-center shadow-sm">
+<span class="material-symbols-outlined text-[18px] mr-2">history</span>
+                        Historical View
+                    </button>
+<button class="px-4 py-2 bg-status-recommended text-on-primary rounded-lg font-body-sm text-body-sm font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center">
+<span class="material-symbols-outlined text-[18px] mr-2">auto_awesome</span>
+                        Recommend Adjustments
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1">
+<!-- Summary Metrics (Left Column) -->
+<div class="lg:col-span-3 flex flex-col gap-stack-md">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md hover:border-primary transition-colors shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider font-bold">Current Cycle Time</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">timer</span>
+</div>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-4xl font-bold text-primary tracking-tight">47.2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">sec</span>
+</div>
+<div class="mt-4 text-status-critical font-body-sm text-body-sm flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                            +1.8s vs baseline
+                        </div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md hover:border-primary transition-colors shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider font-bold">Expected Limit</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">rule</span>
+</div>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-4xl font-bold text-primary tracking-tight">50.0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">sec</span>
+</div>
+<div class="mt-4 text-on-surface-variant font-body-sm text-body-sm flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span>
+                            Currently within bounds
+                        </div>
+</div>
+<!-- Metric Card 3 (Predicted) -->
+<div class="bg-surface-container-lowest border-2 border-status-predicted rounded-xl p-stack-md shadow-sm relative overflow-hidden">
+<div class="absolute inset-0 bg-status-predicted opacity-5"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-status-predicted uppercase tracking-wider font-bold flex items-center gap-1">
+                                Predicted Breach Horizon
+                                <span class="material-symbols-outlined text-[14px]">warning</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-4xl font-bold text-status-predicted tracking-tight">~7</span>
+<span class="font-body-sm text-body-sm text-status-predicted">vehicles</span>
+</div>
+<div class="mt-4 font-body-sm text-body-sm text-status-predicted flex items-center font-medium">
+<span class="material-symbols-outlined text-[14px] mr-1">update</span>
+                            Est. 6 mins to breach
+                        </div>
+</div>
+</div>
+</div>
+<!-- Main Chart Area (Center/Right) -->
+<div class="lg:col-span-9 bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md flex flex-col shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary">Cycle-Time Trend &amp; Trajectory</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Historical measured data vs AI-predicted trajectory.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-4 h-1 bg-secondary rounded-full"></div>
+<span class="font-label-caps text-label-caps text-primary font-bold">Measured</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-1 border-t-2 border-dashed border-status-predicted"></div>
+<span class="font-label-caps text-label-caps text-primary font-bold">Predicted</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-1 bg-status-critical/30 rounded-full"></div>
+<span class="font-label-caps text-label-caps text-primary font-bold">Limit</span>
+</div>
+</div>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="flex-1 min-h-[300px] grid-chart-bg relative w-full rounded border border-outline-variant/30 overflow-hidden">
+<!-- Y-Axis Labels -->
+<div class="absolute left-2 top-4 bottom-8 flex flex-col justify-between text-on-surface-variant font-data-mono text-data-mono text-[11px] z-20">
+<span>52s</span>
+<span>50s</span>
+<span>48s</span>
+<span>46s</span>
+<span>44s</span>
+</div>
+<!-- Limit Line -->
+<div class="absolute top-[25%] left-[40px] right-0 h-px bg-status-critical z-10"></div>
+<div class="absolute top-[25%] right-2 -mt-4 text-status-critical font-data-mono text-[11px] font-bold bg-white/80 px-1 rounded">LIMIT (50s)</div>
+<!-- Mock Data Line (Measured) -->
+<svg class="absolute top-4 left-[40px] right-0 bottom-8 h-[calc(100%-48px)] w-[calc(100%-40px)] z-20" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Measured Line -->
+<path class="stroke-thin" d="M0,80 L10,75 L20,78 L30,65 L40,68 L50,55 L60,50 L70,45" fill="none" stroke="#0058be" stroke-width="2"></path>
+<!-- Predicted Line (Dashed) -->
+<path class="stroke-thin" d="M70,45 L80,35 L90,20 L100,10" fill="none" stroke="#F97316" stroke-dasharray="3,3" stroke-width="2"></path>
+<!-- Current Point Marker -->
+<circle cx="70" cy="45" fill="#0058be" r="3.5"></circle>
+<circle cx="70" cy="45" fill="#0058be" opacity="0.2" r="8"></circle>
+<!-- Breach Area Highlight -->
+<rect fill="#F97316" height="100" opacity="0.08" width="15" x="85" y="0"></rect>
+</svg>
+<!-- Breach Annotation -->
+<div class="absolute top-[12%] right-[4%] bg-status-predicted text-white px-2 py-1 rounded text-[10px] font-bold z-30 flex items-center shadow-md">
+<span class="material-symbols-outlined text-[14px] mr-1">warning</span>
+                            BREACH
+                        </div>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-2 left-[40px] right-0 flex justify-between px-4 text-on-surface-variant font-data-mono text-data-mono text-[11px]">
+<span>T-30m</span>
+<span>T-20m</span>
+<span>T-10m</span>
+<span class="font-bold text-primary">Now</span>
+<span class="text-status-predicted font-bold">+7 Veh</span>
+</div>
+</div>
+</div>
+<!-- Risk Explanation (Bottom Left) -->
+<div class="lg:col-span-6 xl:col-span-5 bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md hover:border-primary transition-colors shadow-sm flex flex-col">
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary mb-4 flex items-center">
+<span class="material-symbols-outlined mr-2">psychology</span>
+                        Risk Explanation
+                    </h3>
+<div class="space-y-4 flex-1">
+<!-- Signal Item -->
+<div class="flex items-start gap-3 p-4 bg-surface rounded-lg border border-outline-variant/50">
+<div class="w-2.5 h-2.5 mt-1.5 rounded-full bg-status-critical shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md font-bold text-primary">Cycle-Time Drift</span>
+<span class="bg-status-critical text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wide">HIGH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">Robot arm J3 axis torque showing unexpected resistance during positioning phase.</p>
+</div>
+</div>
+<!-- Signal Item -->
+<div class="flex items-start gap-3 p-4 bg-surface rounded-lg border border-outline-variant/50">
+<div class="w-2.5 h-2.5 mt-1.5 rounded-full bg-status-watch shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md font-bold text-primary">Vision System Latency</span>
+<span class="bg-status-watch text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wide">MED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">Image capture alignment taking +200ms longer than baseline.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sensor Coverage (Bottom Right) -->
+<div class="lg:col-span-6 xl:col-span-7 bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md hover:border-primary transition-colors shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm font-bold text-primary flex items-center">
+<span class="material-symbols-outlined mr-2">hub</span>
+                            Sensor Coverage &amp; Data Lineage
+                        </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+<!-- Direct Sensors -->
+<div class="border border-outline-variant/50 bg-surface rounded-lg p-4 flex flex-col">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase font-bold mb-4 border-b border-outline-variant/50 pb-2 tracking-wider">Direct Measured Data</h4>
+<ul class="space-y-4 flex-1">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-secondary">memory</span>
+<span class="font-body-md text-body-md text-primary">PLC Timestamps</span>
+</div>
+<span class="text-[10px] font-bold bg-blue-50 text-secondary border border-secondary/30 px-2 py-0.5 rounded tracking-wide">MEASURED</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-secondary">videocam</span>
+<span class="font-body-md text-body-md text-primary">Optical Alignment</span>
+</div>
+<span class="text-[10px] font-bold bg-blue-50 text-secondary border border-secondary/30 px-2 py-0.5 rounded tracking-wide">MEASURED</span>
+</li>
+</ul>
+</div>
+<!-- Inferred Data -->
+<div class="border border-outline-variant/50 bg-surface-bright rounded-lg p-4 flex flex-col">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase font-bold mb-4 border-b border-outline-variant/50 pb-2 tracking-wider">AI-Inferred Estimates</h4>
+<ul class="space-y-4 flex-1">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-status-inferred">network_node</span>
+<span class="font-body-md text-body-md text-primary">J3 Joint Friction</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-medium text-status-inferred">92% Conf</span>
+<span class="text-[10px] font-bold bg-indigo-50 text-status-inferred border border-status-inferred/30 px-2 py-0.5 rounded tracking-wide">INFERRED</span>
+</div>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-status-inferred">thermostat</span>
+<span class="font-body-md text-body-md text-primary">Thermal Expansion</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-medium text-status-inferred">78% Conf</span>
+<span class="text-[10px] font-bold bg-indigo-50 text-status-inferred border border-status-inferred/30 px-2 py-0.5 rounded tracking-wide">INFERRED</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Transparency Banner -->
+<div class="mt-6 flex items-center justify-center text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low p-2 rounded-lg border border-outline-variant/50 shrink-0">
+<span class="material-symbols-outlined text-[16px] mr-2">info</span>
+                Analysis identifies probable contributors based on statistical correlation, not definitive causation.
+            </div>
+</main>
+</div>
+</body></html>

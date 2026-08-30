@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Production Intelligence - Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#000000",
+                      "status-watch": "#F59E0B",
+                      "on-primary-fixed": "#131b2e",
+                      "on-surface-variant": "#45464d",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-container": "#2170e4",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "status-predicted": "#F97316",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "status-inferred": "#6366F1",
+                      "primary-container": "#131b2e",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary-fixed": "#271901",
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "outline": "#76777d",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-secondary-container": "#fefcff",
+                      "surface-tint": "#565e74",
+                      "on-secondary-fixed": "#001a42",
+                      "inverse-primary": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "tertiary-container": "#271901",
+                      "status-recommended": "#06B6D4",
+                      "background": "#f7f9fb",
+                      "status-critical": "#E11D48",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline-variant": "#c6c6cd",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed": "#fcdeb5",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#d8dadc",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-surface": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e0e3e5",
+                      "secondary": "#0058be",
+                      "slate-deep": "#1E293B",
+                      "status-normal": "#10B981",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary": "#000000",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#98805d",
+                      "surface-container": "#eceef0",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "16px",
+                      "grid-margin": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+        /* Custom scrollbar for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .station-node {
+            position: relative;
+        }
+        .station-node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: #e0e3e5; /* surface-variant */
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+        .station-node:last-child::after {
+            display: none;
+        }
+        .station-dot {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="text-on-background bg-background font-body-md antialiased overflow-x-hidden flex">
+<!-- Shared Component: SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-60 bg-slate-deep shadow-md flex flex-col py-6 px-4 z-50 transition-all duration-200 ease-in-out md:flex hidden flex-col">
+<div class="mb-stack-lg flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white leading-tight">Precision Intelligence</h1>
+<p class="font-body-sm text-body-sm text-slate-400">V-Series Assembly</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-secondary-container bg-secondary-container rounded-lg font-bold transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-sm text-body-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-body-sm text-body-sm">Line Twin</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-sm text-body-sm">Station Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">error</span>
+<span class="font-body-sm text-body-sm">Defect Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">troubleshoot</span>
+<span class="font-body-sm text-body-sm">Root Cause</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-sm text-body-sm">Recommendations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">model_training</span>
+<span class="font-body-sm text-body-sm">Simulation</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-700 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">help_center</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-3">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-slate-600 object-cover" data-alt="A small, circular avatar portrait of an industrial assembly line manager, wearing a hard hat or safety glasses, professional corporate lighting, neutral background, high resolution, realistic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO9_F7KFo6kS0OkpGz3XSdHadD6wd8e_f7xNdiOPrpj7GofpfaX5nWE5Nx_wcSycrUk3VQWhbu-zSgOoG5tP3Mexk1nubQcSKl4Fsq6z9WNBq8GUO5ryyCArihNoDF2fshzIGH7QdTX51SlBUxFRFWCOgzJ4j1ihH1ZkvZYihvaVc4ow3ErwnfvhVPqKbV3-mNc7FE7T5YB3bhy47PiY7W34PIEz3vYr2hFLSFyeG0r4gOXD6OPms"/>
+<div class="flex-1 overflow-hidden">
+<p class="font-body-sm text-body-sm font-semibold text-white truncate">J. Doe</p>
+<p class="font-label-caps text-label-caps text-slate-400 truncate">Line Manager</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-60 min-h-screen">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-grid-margin w-full sticky top-0 z-40 transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-opacity cursor-pointer active:opacity-70 p-2 -ml-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-sm text-headline-sm font-bold text-primary truncate hidden md:block">
+                    Industrial Intelligence
+                </div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors w-48 lg:w-64" placeholder="Search line data..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer active:opacity-70 p-2 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-status-critical rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer active:opacity-70 p-2 rounded-full hidden sm:block">
+<span class="material-symbols-outlined">wifi</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer active:opacity-70 p-2 rounded-full hidden sm:block">
+<span class="material-symbols-outlined">sensors</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-grid-margin overflow-y-auto">
+<!-- Header Section -->
+<div class="mb-stack-lg max-w-4xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-stack-sm tracking-tight">Production Intelligence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Understand the current condition of the vehicle assembly line and identify emerging risks early.</p>
+</div>
+<!-- 1. Key Numbers (Bento Grid Style) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Vehicles Produced</span>
+<span class="material-symbols-outlined text-status-normal text-sm">trending_up</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary font-bold">1,248</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Shift 1 target: 1,300</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Line Efficiency</span>
+<span class="material-symbols-outlined text-status-watch text-sm">warning</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary font-bold">92.4%</div>
+<div class="font-body-sm text-body-sm text-status-watch mt-1 font-medium">-2.1% from baseline</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md hover:border-primary transition-colors duration-200 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Predicted Issues</span>
+<span class="material-symbols-outlined text-status-predicted text-sm">online_prediction</span>
+</div>
+<div class="font-headline-md text-headline-md text-status-predicted font-bold">3</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Within next 60 mins</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-status-critical text-on-error rounded-lg p-stack-md shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-error/80 uppercase tracking-wider">Critical Stations</span>
+<span class="material-symbols-outlined text-on-error text-sm">emergency</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold">1</div>
+<div class="font-body-sm text-body-sm text-on-error/90 mt-1">S18 requires attention</div>
+</div>
+</div>
+<!-- 2. Live Assembly Line (Asymmetric layout) -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md mb-stack-lg">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-primary">Live Assembly Line topology</h2>
+<div class="flex gap-4 font-label-caps text-label-caps text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-normal"></span> Normal</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-watch"></span> Watch</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-predicted"></span> Predicted</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-critical"></span> Critical</span>
+</div>
+</div>
+<div class="relative w-full overflow-x-auto pb-4 pt-2 no-scrollbar">
+<div class="flex min-w-max px-4">
+<!-- Simulated Station Nodes -->
+<!-- Block 1: Normal -->
+<div class="flex gap-12 mr-12 relative group">
+<div class="absolute inset-0 bg-status-normal/5 rounded-full -m-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S01</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S02</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S03</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S04</span>
+</div>
+</div>
+<!-- Block 2: Watch -->
+<div class="flex gap-12 mr-12 relative group">
+<div class="absolute inset-0 bg-status-watch/5 rounded-full -m-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S12</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-status-watch text-white station-dot flex items-center justify-center shadow-[0_0_8px_rgba(245,158,11,0.5)]">
+<span class="material-symbols-outlined text-[12px] font-bold">warning</span>
+</div>
+<span class="font-data-mono text-data-mono text-status-watch font-bold text-[10px]">S13</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S14</span>
+</div>
+</div>
+<!-- Block 3: Predicted/Critical Zone -->
+<div class="flex gap-12 mr-12 relative group">
+<div class="absolute inset-0 bg-status-predicted/5 rounded-lg -m-4 opacity-100 border border-status-predicted/20 border-dashed"></div>
+<!-- Predicted -->
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer z-10">
+<div class="w-8 h-8 rounded-full border-2 border-status-predicted bg-surface-container-lowest station-dot flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-status-predicted animate-pulse"></div>
+</div>
+<span class="font-data-mono text-data-mono text-status-predicted font-bold text-[10px]">S17</span>
+</div>
+<!-- CRITICAL FOCUS -->
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer z-10 scale-125 mx-2">
+<div class="w-10 h-10 rounded-full bg-status-critical text-on-error station-dot flex items-center justify-center shadow-[0_0_15px_rgba(225,29,72,0.6)] ring-4 ring-status-critical/30 relative">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<!-- Ripple effect -->
+<span class="absolute w-full h-full rounded-full border border-status-critical animate-ping opacity-75"></span>
+</div>
+<span class="font-data-mono text-data-mono text-status-critical font-bold mt-1 text-[12px]">S18</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer z-10">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S19</span>
+</div>
+</div>
+<!-- Block 4: Normal tail -->
+<div class="flex gap-12 relative group">
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S38</span>
+</div>
+<div class="station-node flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S39</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer">
+<div class="w-6 h-6 rounded-full border-2 border-status-normal bg-surface-container-lowest station-dot flex items-center justify-center relative z-10"></div>
+<span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">S40</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Layout for Details -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Top Risk Alert & Why? -->
+<div class="lg:col-span-1 flex flex-col gap-gutter">
+<!-- 3. Top Risk Alert (Glassmorphism inspired card) -->
+<div class="bg-surface-container-lowest border-l-4 border-l-status-predicted border-t border-r border-b border-surface-variant rounded-r-lg p-stack-md shadow-sm relative overflow-hidden">
+<!-- Ambient bg glow -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-status-predicted/10 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-predicted/10 text-status-predicted font-label-caps text-[10px] uppercase font-bold tracking-wider mb-2">
+<span class="material-symbols-outlined text-[14px]">warning</span> Top Risk Alert
+                                </span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Station 18: Door Assembly</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md font-bold text-status-predicted">82%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Predicted Risk</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4 mb-4 relative z-10">
+<div>
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Current Cycle Time</div>
+<div class="font-data-mono text-data-mono text-primary font-bold">60.4s <span class="text-status-watch text-[11px] ml-1">↑ +2.1s</span></div>
+</div>
+<div>
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Target Cycle Time</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant">58.3s</div>
+</div>
+</div>
+</div>
+<!-- 4. Why? (Contributors) -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md flex-1">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">Primary Risk Contributors</h4>
+<div class="space-y-4">
+<!-- Contributor 1 -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-primary font-medium">Cycle-time drift</span>
+<span class="font-data-mono text-on-surface-variant">45%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-status-predicted h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Contributor 2 -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-primary font-medium">Torque variance (Tool A2)</span>
+<span class="font-data-mono text-on-surface-variant">35%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-status-watch h-1.5 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Contributor 3 -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-primary font-medium">Upstream quality (S17)</span>
+<span class="font-data-mono text-on-surface-variant">20%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-status-inferred h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Timeline & Action -->
+<div class="lg:col-span-2 flex flex-col gap-gutter">
+<!-- 5. Prediction Timeline -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-stack-md flex-1">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Cycle Time Prediction Timeline (S18)</h3>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[11px] font-data-mono text-on-surface-variant border border-outline-variant">Threshold: 62.0s</span>
+</div>
+<!-- Pseudo-Chart Area (Minimalist Industrial) -->
+<div class="relative h-48 w-full border-b border-l border-outline-variant/50 ml-4 mb-6">
+<!-- Y-axis labels -->
+<div class="absolute -left-6 top-0 font-data-mono text-[10px] text-on-surface-variant">64s</div>
+<div class="absolute -left-6 top-1/2 -translate-y-1/2 font-data-mono text-[10px] text-on-surface-variant">60s</div>
+<div class="absolute -left-6 bottom-0 font-data-mono text-[10px] text-on-surface-variant">56s</div>
+<!-- Grid lines -->
+<div class="absolute w-full h-px bg-outline-variant/30 top-0"></div>
+<div class="absolute w-full h-px bg-outline-variant/30 top-1/4"></div>
+<div class="absolute w-full h-px bg-status-critical/30 top-1/2 border-dashed border-t border-status-critical/50"></div> <!-- Threshold line -->
+<div class="absolute w-full h-px bg-outline-variant/30 top-3/4"></div>
+<!-- "Now" Indicator -->
+<div class="absolute h-full w-px bg-primary/20 left-[60%] border-r border-dashed border-primary/40 z-0">
+<div class="absolute -top-5 -translate-x-1/2 bg-surface px-1 text-[10px] font-label-caps text-primary border border-outline-variant rounded">NOW</div>
+</div>
+<!-- Data Lines (Simulated with SVG for precision) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Measured Data (Solid, Status-Inferred Blue) -->
+<path d="M 0,80 L 10,75 L 20,78 L 30,70 L 40,65 L 50,55 L 60,40" fill="none" stroke="#6366F1" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Predicted Data (Dashed, Status-Predicted Orange) -->
+<path d="M 60,40 C 70,30 80,10 90,5" fill="none" stroke="#F97316" stroke-dasharray="4 4" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Breach Point Circle -->
+<circle class="animate-pulse" cx="85" cy="15" fill="#E11D48" r="3"></circle>
+</svg>
+<!-- Area shading for uncertainty -->
+<svg class="absolute inset-0 w-full h-full opacity-10" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M 60,40 C 70,20 80,0 90,-5 L 90,20 C 80,30 70,45 60,40 Z" fill="#F97316"></path>
+</svg>
+</div>
+<!-- X-axis labels / Context -->
+<div class="flex justify-between items-center ml-4">
+<div class="text-[11px] font-body-sm text-on-surface-variant flex items-center gap-1">
+<div class="w-3 h-0.5 bg-status-inferred"></div> Past 20 Vehicles
+                            </div>
+<div class="flex flex-col items-end">
+<div class="text-[11px] font-body-sm text-on-surface-variant flex items-center gap-1 mb-1">
+<div class="w-3 h-0.5 bg-status-predicted border-b border-dashed border-status-predicted"></div> Predicted Trajectory
+                                </div>
+<div class="bg-status-critical/10 text-status-critical border border-status-critical/20 px-2 py-1 rounded text-[11px] font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Breach Horizon: ~7 vehicles
+                                </div>
+</div>
+</div>
+</div>
+<!-- 6. Recommended Action -->
+<div class="bg-surface-container-lowest border border-status-recommended/30 rounded-lg p-stack-md flex items-center justify-between shadow-[0_4px_20px_rgba(6,182,212,0.05)]">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-status-recommended/10 flex items-center justify-center flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-status-recommended" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-status-recommended uppercase tracking-wider mb-1">AI Recommended Action</h4>
+<p class="font-body-md text-body-md text-primary font-medium mb-1">Inspect Torque Tool A2 and verify door hinge alignment.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Torque variance pattern strongly correlates with impending cycle-time breach based on historical S18 data.</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 ml-4 flex-shrink-0">
+<button class="px-4 py-2 bg-status-recommended text-white font-body-sm text-body-sm font-semibold rounded hover:bg-status-recommended/90 transition-colors shadow-sm whitespace-nowrap">
+                                Dispatch Maintenance
+                            </button>
+<button class="px-4 py-2 border border-outline-variant text-primary font-body-sm text-body-sm font-medium rounded hover:bg-surface-container-low transition-colors whitespace-nowrap">
+                                View Tool Data
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Line Twin - Industrial Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#000000",
+                      "status-watch": "#F59E0B",
+                      "on-primary-fixed": "#131b2e",
+                      "on-surface-variant": "#45464d",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-container": "#2170e4",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "status-predicted": "#F97316",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "status-inferred": "#6366F1",
+                      "primary-container": "#131b2e",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary-fixed": "#271901",
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "outline": "#76777d",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-secondary-container": "#fefcff",
+                      "surface-tint": "#565e74",
+                      "on-secondary-fixed": "#001a42",
+                      "inverse-primary": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "tertiary-container": "#271901",
+                      "status-recommended": "#06B6D4",
+                      "background": "#f7f9fb",
+                      "status-critical": "#E11D48",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline-variant": "#c6c6cd",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed": "#fcdeb5",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#d8dadc",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-surface": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e0e3e5",
+                      "secondary": "#0058be",
+                      "slate-deep": "#1E293B",
+                      "status-normal": "#10B981",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary": "#000000",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#98805d",
+                      "surface-container": "#eceef0",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "16px",
+                      "grid-margin": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Ambient Shadow for Level 2 */
+        .shadow-ambient {
+            box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.08);
+        }
+        
+        /* Node Animations */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .pulse-critical {
+            position: relative;
+        }
+        .pulse-critical::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: theme('colors.status-critical');
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            z-index: -1;
+        }
+
+        /* Connecting Lines */
+        .line-flow {
+            position: absolute;
+            height: 2px;
+            background-color: theme('colors.surface-variant');
+            z-index: 0;
+            transform-origin: left center;
+        }
+        .line-flow.active {
+            background: linear-gradient(90deg, theme('colors.status-normal'), theme('colors.surface-variant'));
+            background-size: 200% 100%;
+            animation: flowAnim 2s linear infinite;
+        }
+        @keyframes flowAnim {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        /* Drawer Transition */
+        .drawer {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .drawer.open {
+            transform: translateX(0);
+        }
+        
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex antialiased">
+<!-- Shared Component: SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-60 bg-slate-deep flex-col py-6 px-4 shadow-md z-40">
+<div class="mb-stack-lg px-2 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold font-body-lg">
+                V
+            </div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white">Precision Intelligence</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container">V-Series Assembly</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<!-- Active Logic: Line Twin -->
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-secondary-container bg-secondary-container rounded-lg font-bold transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span>Line Twin</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span>Station Intelligence</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">error</span>
+<span>Defect Intelligence</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">troubleshoot</span>
+<span>Root Cause</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span>Recommendations</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">model_training</span>
+<span>Simulation</span>
+</a>
+</div>
+<div class="mt-auto space-y-1 pt-stack-md border-t border-on-primary-fixed-variant">
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_center</span>
+<span>Support</span>
+</a>
+<div class="mt-4 flex items-center space-x-3 px-3 py-2">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional headshot of an industrial line manager in a modern factory setting. Bright, clear lighting. Cool corporate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8uLUzL0b0I9w8lQPhfShFPxmbp2gXFwipyDwBZRC5uaL60wv516HGZxgACanaDJ35lkgz7JJyPWpCj6TiBcfPDiJZWlzvHIIM94-haVXTmuYADeGhfIZUbsZJ-tsaspAzUW55oBru2ImRD3o0bezXfphaIz4CdBtF25VUQEvTNuJ3KqQsV5Zd1oNcHpxHzA8zQVESi2DTGQsZV_AmQwI-Cr9eFGmlFx8hk7roWbso0SPT3CStz48"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-60 min-h-screen relative overflow-hidden">
+<!-- Shared Component: TopAppBar -->
+<header class="flex justify-between items-center h-16 px-grid-margin w-full bg-surface border-b border-outline-variant z-30 relative">
+<div class="flex items-center">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Industrial Intelligence</h2>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-on-surface-variant space-x-2">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-opacity active:opacity-70" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-opacity active:opacity-70" style="font-variation-settings: 'FILL' 0;">wifi</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-opacity active:opacity-70" style="font-variation-settings: 'FILL' 0;">sensors</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 relative overflow-hidden p-grid-margin bg-surface-bright flex flex-col">
+<!-- Header section -->
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1">Line Twin - Vehicle Assembly Line A</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center">
+<span class="w-2 h-2 rounded-full bg-status-normal mr-2"></span>
+                        Live Production Topology · 40 Active Nodes
+                    </p>
+</div>
+<div class="flex space-x-4">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 shadow-sm">
+<span class="w-3 h-3 rounded-full bg-status-normal mr-2"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">OPTIMAL (32)</span>
+</div>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 shadow-sm">
+<span class="w-3 h-3 rounded-full bg-status-watch mr-2"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">WATCH (5)</span>
+</div>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 shadow-sm">
+<span class="w-3 h-3 rounded-full bg-status-critical mr-2"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">CRITICAL (3)</span>
+</div>
+</div>
+</div>
+<!-- Map Container - Full flex-1 to take remaining space -->
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-ambient relative overflow-hidden flex items-center justify-center p-8" id="map-container">
+<!-- Grid Background -->
+<div class="absolute inset-0 z-0" style="background-image: radial-gradient(theme('colors.surface-variant') 1px, transparent 1px); background-size: 24px 24px; opacity: 0.5;"></div>
+<!-- Map Canvas area for nodes and lines -->
+<div class="relative w-full h-full max-w-6xl max-h-[800px] z-10" id="topology-canvas">
+<!-- SVG for connecting lines (fallback/static structural representation) -->
+<svg class="absolute inset-0 w-full h-full z-0 pointer-events-none" style="stroke: theme('colors.surface-variant'); stroke-width: 2; fill: none;">
+<!-- Row 1 -->
+<path d="M 50 100 L 250 100 L 450 100 L 650 100 L 850 100"></path>
+<!-- Row 2 -->
+<path d="M 50 250 L 250 250 L 450 250 L 650 250 L 850 250"></path>
+<!-- Row 3 -->
+<path d="M 50 400 L 250 400 L 450 400 L 650 400 L 850 400"></path>
+<!-- Vertical connects -->
+<path d="M 850 100 L 850 250 L 50 250 L 50 400" stroke-dasharray="4 4"></path>
+</svg>
+<!-- Example Nodes - Absolutely positioned within the canvas -->
+<!-- Node 1: Normal -->
+<div class="absolute w-12 h-12 -ml-6 -mt-6 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary transition-colors group z-10" style="left: 5%; top: 15%;">
+<span class="font-data-mono text-data-mono text-primary">01</span>
+<!-- Popover -->
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-ambient p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">STATION 01</p>
+<p class="font-body-sm text-body-sm text-primary font-medium">Chassis Intro</p>
+<div class="flex justify-between mt-2 font-data-mono text-[10px]">
+<span class="text-status-normal">Cycle: 42.1s</span>
+<span class="text-on-surface-variant">OEE: 98%</span>
+</div>
+</div>
+</div>
+<!-- Node 18: Critical (The one we click) -->
+<div class="absolute w-14 h-14 -ml-7 -mt-7 rounded-full bg-status-critical border-2 border-white shadow-ambient flex items-center justify-center cursor-pointer pulse-critical z-20 group" id="node-18" onclick="toggleDrawer(true)" style="left: 45%; top: 40%;">
+<span class="font-data-mono text-data-mono text-white">18</span>
+<!-- Popover -->
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-56 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-ambient p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">STATION 18</p>
+<p class="font-body-sm text-body-sm text-primary font-medium">Welding Cell B</p>
+<div class="mt-2 bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold">
+                                RISK 82% - CYCLE DEGRADATION
+                            </div>
+</div>
+</div>
+<!-- Node 19: Watch -->
+<div class="absolute w-12 h-12 -ml-6 -mt-6 rounded-full bg-surface-container-lowest border-2 border-status-watch shadow-sm flex items-center justify-center cursor-pointer hover:border-primary transition-colors group z-10" style="left: 65%; top: 40%;">
+<span class="font-data-mono text-data-mono text-primary">19</span>
+<!-- Popover -->
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-ambient p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">STATION 19</p>
+<p class="font-body-sm text-body-sm text-primary font-medium">Inspection</p>
+<div class="flex justify-between mt-2 font-data-mono text-[10px]">
+<span class="text-status-watch">Cycle: 48.9s</span>
+<span class="text-on-surface-variant">OEE: 91%</span>
+</div>
+</div>
+</div>
+<!-- Just rendering a few visual nodes for aesthetics -->
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 25%; top: 15%;"><span class="font-data-mono text-[10px]">05</span></div>
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 45%; top: 15%;"><span class="font-data-mono text-[10px]">09</span></div>
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 65%; top: 15%;"><span class="font-data-mono text-[10px]">12</span></div>
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 25%; top: 40%;"><span class="font-data-mono text-[10px]">16</span></div>
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 25%; top: 65%;"><span class="font-data-mono text-[10px]">26</span></div>
+<div class="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-surface-container-lowest border-2 border-status-normal shadow-sm flex items-center justify-center cursor-pointer hover:border-primary z-10" style="left: 45%; top: 65%;"><span class="font-data-mono text-[10px]">31</span></div>
+</div>
+<!-- Right Side Detail Drawer (Hidden by default) -->
+<div class="absolute top-0 right-0 bottom-0 w-[400px] bg-surface-container-lowest border-l border-outline-variant shadow-ambient drawer z-30 flex flex-col p-6" id="detail-drawer">
+<!-- Drawer Header -->
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">STATION DETAIL</p>
+<h3 class="font-headline-md text-headline-md text-primary">Station 18</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Welding Cell B</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant" onclick="toggleDrawer(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Critical Alert Banner -->
+<div class="bg-error-container border border-error rounded-lg p-4 mb-stack-md flex items-start space-x-3">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<h4 class="font-body-md text-body-md font-bold text-on-error-container">Critical Risk Detected</h4>
+<p class="font-body-sm text-body-sm text-on-error-container mt-1">Cycle time degradation approaching line bottleneck threshold.</p>
+</div>
+</div>
+<!-- Data Grid -->
+<div class="grid grid-cols-2 gap-4 mb-stack-lg">
+<div class="bg-surface border border-outline-variant rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">RISK SCORE</p>
+<p class="font-headline-md text-headline-md text-status-critical">82%</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant mt-1 flex items-center">
+<span class="material-symbols-outlined text-[14px] text-status-critical mr-1">trending_up</span> Increasing
+                            </p>
+</div>
+<div class="bg-surface border border-outline-variant rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">CYCLE TIME</p>
+<p class="font-headline-md text-headline-md text-status-predicted">60.4s</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant mt-1">Target: 45.0s</p>
+</div>
+<div class="bg-surface border border-outline-variant rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">TEMPERATURE</p>
+<p class="font-headline-md text-headline-md text-primary font-data-mono">142°C</p>
+</div>
+<div class="bg-surface border border-outline-variant rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">VIBRATION</p>
+<p class="font-headline-md text-headline-md text-primary font-data-mono">2.4g</p>
+</div>
+</div>
+<!-- Chart Placeholder via Image -->
+<div class="mb-stack-lg">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">CYCLE TIME TREND (LAST 4H)</p>
+<div class="w-full h-32 rounded-lg border border-outline-variant overflow-hidden bg-surface flex items-end p-2 relative" data-alt="A clean, modern line chart showing an upward trending line in bright red over a dark blue background, representing increasing cycle time in an industrial setting. Minimalist gridlines.">
+<div class="absolute inset-0 bg-surface"></div>
+<!-- Simulate a chart -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,90 20,85 40,70 60,75 80,40 100,20" stroke="theme('colors.status-critical')" stroke-dasharray="4" stroke-width="2"></polyline>
+<polyline fill="none" points="0,90 20,85 40,70" stroke="theme('colors.status-critical')" stroke-width="2"></polyline>
+</svg>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col space-y-3">
+<button class="w-full bg-status-recommended text-on-secondary font-body-md font-bold py-2.5 px-4 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined mr-2 text-[20px]">auto_awesome</span>
+                            Recommend Action
+                        </button>
+<button class="w-full bg-primary text-on-primary font-body-md font-bold py-2.5 px-4 rounded-lg hover:bg-slate-deep transition-colors flex items-center justify-center">
+                            View Station Intelligence
+                            <span class="material-symbols-outlined ml-2 text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('detail-drawer');
+            const node = document.getElementById('node-18');
+            
+            if (open) {
+                drawer.classList.add('open');
+                node.classList.add('ring-4', 'ring-status-critical', 'ring-opacity-50');
+            } else {
+                drawer.classList.remove('open');
+                node.classList.remove('ring-4', 'ring-status-critical', 'ring-opacity-50');
+            }
+        }
+    </script>
+</body></html>

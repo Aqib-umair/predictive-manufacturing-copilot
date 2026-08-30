@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Defect Intelligence - Quality Risk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000000",
+                    "status-watch": "#F59E0B",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-container": "#2170e4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "status-predicted": "#F97316",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "status-inferred": "#6366F1",
+                    "primary-container": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-fixed": "#271901",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "outline": "#76777d",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-container": "#fefcff",
+                    "surface-tint": "#565e74",
+                    "on-secondary-fixed": "#001a42",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "tertiary-container": "#271901",
+                    "status-recommended": "#06B6D4",
+                    "background": "#f7f9fb",
+                    "status-critical": "#E11D48",
+                    "inverse-on-surface": "#eff1f3",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-surface": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "secondary": "#0058be",
+                    "slate-deep": "#1E293B",
+                    "status-normal": "#10B981",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary": "#000000",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#98805d",
+                    "surface-container": "#eceef0",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "16px",
+                    "grid-margin": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "data-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .grid-lines-thin {
+            background-image: linear-gradient(to right, #F1F5F9 1px, transparent 1px),
+                              linear-gradient(to bottom, #F1F5F9 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-60 bg-slate-deep dark:bg-primary-container shadow-md flex flex-col h-full py-6 px-4 z-50 transition-transform duration-200 ease-in-out md:translate-x-0 -translate-x-full" id="sideNav">
+<div class="mb-8 px-2 flex items-center justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white">Precision Intelligence</h1>
+<p class="font-body-sm text-body-sm text-secondary dark:text-secondary-fixed-dim mt-1">V-Series Assembly</p>
+</div>
+<button class="md:hidden text-white hover:text-secondary transition-colors" id="closeNavBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">dashboard</span>
+<span class="font-body-sm text-body-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">precision_manufacturing</span>
+<span class="font-body-sm text-body-sm">Line Twin</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">analytics</span>
+<span class="font-body-sm text-body-sm">Station Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-secondary-container bg-secondary-container rounded-lg font-bold transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-body-sm text-body-sm">Defect Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">troubleshoot</span>
+<span class="font-body-sm text-body-sm">Root Cause</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">auto_awesome</span>
+<span class="font-body-sm text-body-sm">Recommendations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">model_training</span>
+<span class="font-body-sm text-body-sm">Simulation</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-slate-700/50 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-primary-container font-medium hover:bg-on-primary-fixed-variant transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-white transition-colors">help_center</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-3">
+<div class="w-8 h-8 rounded-full bg-slate-700 overflow-hidden shrink-0 border border-slate-600">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A detailed headshot portrait of a professional manager with a neutral expression, wearing subtle modern business casual attire against a clean, plain studio background. Lighting is soft and even, highlighting realistic skin textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf4XDcs6-j7sE0DnaFGsJ0LXBkcRp6VxjBcHvz3I5xZsP2J0CnxWDwZ7a7Y7X14Wdr5nb5AOg5g4Ebb-Nw6I6waaK1u6uuKuAA8sjBLpwvjZ9Oq3NnmYJ3yPII4bhhgXJ1v_eNIbOM7SeGBw052Mb298AnXgkkhbKzmwIeSBdol1ejYQIMuFYrp_p5X-LQ0VG0DXGDji4LRkqwVgK0ZTJ65RDKnUuRLtiG28VA1B6L7OkTF5ZGfe8"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm font-medium text-white truncate">J. Doe</p>
+<p class="font-label-caps text-label-caps text-slate-400 truncate">Manager</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-60 min-w-0 bg-surface">
+<!-- TopAppBar -->
+<header class="h-16 px-grid-margin border-b border-outline-variant bg-surface flex justify-between items-center sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary hover:opacity-70 transition-opacity" id="openNavBtn">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Industrial Intelligence</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search (on right) -->
+<div class="hidden lg:flex items-center bg-white border border-outline-variant rounded-full px-4 py-1.5 focus-within:ring-2 focus-within:ring-status-inferred focus-within:border-transparent transition-all">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-48 text-on-surface placeholder:text-outline p-0 outline-none" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-opacity cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-opacity cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-opacity cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-grid-margin max-w-[1440px] mx-auto w-full flex flex-col gap-stack-lg">
+<!-- Page Header -->
+<div class="flex flex-col gap-stack-sm md:flex-row md:items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Defect Intelligence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Understand emerging quality risks.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-2 px-3 py-1.5 bg-white border border-outline-variant rounded-full font-label-caps text-label-caps text-on-surface">
+<span class="w-2 h-2 rounded-full bg-status-predicted"></span>
+                        PREDICTIVE MODEL ACTIVE
+                    </span>
+<span class="font-body-sm text-body-sm text-outline">Updated: Just now</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Risk Score Hero (Span 12 mobile, 4 desktop) -->
+<div class="col-span-1 md:col-span-4 bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col hover:border-primary transition-colors group">
+<div class="flex justify-between items-start mb-auto">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Overall Defect Risk</h3>
+<span class="material-symbols-outlined text-status-critical" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col items-center justify-center py-stack-lg">
+<div class="relative flex items-center justify-center">
+<!-- Circular Progress placeholder -->
+<svg class="w-32 h-32 transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#f2f4f6" stroke-width="8"></circle>
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="45" stroke="#E11D48" stroke-dasharray="283" stroke-dashoffset="60" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-status-critical">78%</span>
+<span class="font-label-caps text-label-caps text-status-critical mt-1 bg-error-container px-2 py-0.5 rounded">ELEVATED</span>
+</div>
+</div>
+</div>
+<div class="mt-auto bg-surface-container-lowest border border-outline-variant rounded p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-status-inferred text-[20px] mt-0.5">insights</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                            AI models indicate an <strong class="text-on-surface font-medium">elevated potential</strong> for assembly defects in the current batch based on converging anomalous signals from Station 04 and 07.
+                        </p>
+</div>
+</div>
+<!-- Defect Distribution Chart (Span 12 mobile, 8 desktop) -->
+<div class="col-span-1 md:col-span-8 bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col hover:border-primary transition-colors">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Predicted Defect Distribution</h3>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<!-- Chart Area -->
+<div class="flex-1 relative min-h-[240px] grid-lines-thin border-l border-b border-outline-variant pb-6 pl-4 flex items-end justify-around pt-8">
+<!-- Y-Axis labels (approximate) -->
+<div class="absolute left-0 top-0 bottom-6 w-4 -ml-6 flex flex-col justify-between text-right">
+<span class="font-data-mono text-data-mono text-outline text-[10px]">High</span>
+<span class="font-data-mono text-data-mono text-outline text-[10px]">Med</span>
+<span class="font-data-mono text-data-mono text-outline text-[10px]">Low</span>
+</div>
+<!-- Bar Group 1: Alignment -->
+<div class="flex flex-col items-center w-1/4 group relative">
+<div class="w-full flex items-end justify-center gap-1 h-48">
+<div class="w-8 bg-status-predicted opacity-80 h-[65%] rounded-t-sm group-hover:opacity-100 transition-opacity"></div>
+<div class="w-8 bg-outline h-[20%] rounded-t-sm opacity-30"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-3 absolute -bottom-8 whitespace-nowrap">Alignment</span>
+</div>
+<!-- Bar Group 2: Torque -->
+<div class="flex flex-col items-center w-1/4 group relative">
+<div class="w-full flex items-end justify-center gap-1 h-48">
+<div class="w-8 bg-status-critical opacity-90 h-[85%] rounded-t-sm group-hover:opacity-100 transition-opacity relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-data-mono text-data-mono text-status-critical font-bold text-[11px] bg-white px-1 border border-status-critical rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">85%</div>
+</div>
+<div class="w-8 bg-outline h-[35%] rounded-t-sm opacity-30"></div>
+</div>
+<span class="font-body-sm text-body-sm text-primary font-medium mt-3 absolute -bottom-8 whitespace-nowrap">Torque</span>
+</div>
+<!-- Bar Group 3: Surface/Process -->
+<div class="flex flex-col items-center w-1/4 group relative">
+<div class="w-full flex items-end justify-center gap-1 h-48">
+<div class="w-8 bg-status-predicted opacity-60 h-[40%] rounded-t-sm group-hover:opacity-100 transition-opacity"></div>
+<div class="w-8 bg-outline h-[15%] rounded-t-sm opacity-30"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-3 absolute -bottom-8 whitespace-nowrap">Surface/Process</span>
+</div>
+<!-- Legend inside chart area -->
+<div class="absolute top-2 right-2 flex gap-4 bg-white/90 p-2 rounded border border-outline-variant backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-status-predicted"></span>
+<span class="font-label-caps text-label-caps text-on-surface">Predicted Risk</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-outline opacity-30"></span>
+<span class="font-label-caps text-label-caps text-on-surface">Historical Avg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Contributing Signals & Quality Story -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Contributing Signals -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col hover:border-primary transition-colors">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-4">Top Contributing Signals</h3>
+<div class="flex flex-col gap-3 flex-1">
+<!-- Signal 1 -->
+<div class="p-3 border border-outline-variant rounded hover:border-status-watch cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-watch text-[18px]">build</span>
+<span class="font-body-md text-body-md font-medium text-on-surface group-hover:text-status-watch transition-colors">Torque Deviation</span>
+</div>
+<span class="font-data-mono text-data-mono text-status-watch">+2.4 Nm</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-body-sm text-body-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> Station 07</span>
+<span class="font-body-sm text-body-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> Last 15m</span>
+</div>
+<!-- Mini sparkline simulation -->
+<div class="w-full h-8 mt-2 flex items-end gap-0.5 opacity-50">
+<div class="w-full bg-slate-200 h-1 rounded-t-sm"></div><div class="w-full bg-slate-200 h-2 rounded-t-sm"></div><div class="w-full bg-slate-200 h-1 rounded-t-sm"></div><div class="w-full bg-slate-200 h-3 rounded-t-sm"></div><div class="w-full bg-slate-200 h-2 rounded-t-sm"></div><div class="w-full bg-status-watch h-6 rounded-t-sm"></div><div class="w-full bg-status-watch h-8 rounded-t-sm"></div><div class="w-full bg-status-watch h-7 rounded-t-sm"></div>
+</div>
+</div>
+<!-- Signal 2 -->
+<div class="p-3 border border-outline-variant rounded hover:border-status-predicted cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-predicted text-[18px]">vibration</span>
+<span class="font-body-md text-body-md font-medium text-on-surface group-hover:text-status-predicted transition-colors">Harmonic Vibration</span>
+</div>
+<span class="font-data-mono text-data-mono text-status-predicted">14.2 Hz</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-body-sm text-body-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> Station 04</span>
+<span class="font-body-sm text-body-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> Last 30m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quality Story Visual -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col hover:border-primary transition-colors">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Quality Story Evolution</h3>
+<span class="px-2 py-1 bg-surface-container border border-outline-variant rounded text-label-caps font-label-caps text-on-surface-variant">INFERRED PATH</span>
+</div>
+<div class="flex-1 flex flex-col justify-center relative py-4">
+<!-- Connection Line -->
+<div class="absolute left-8 top-8 bottom-8 w-px bg-outline-variant border-dashed border-l border-outline-variant"></div>
+<!-- Node 1 -->
+<div class="flex items-start gap-4 mb-8 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+<div class="w-3 h-3 rounded-full bg-outline"></div>
+</div>
+<div class="bg-surface-bright border border-outline-variant rounded p-3 flex-1">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">PRODUCTION SIGNAL</h4>
+<p class="font-body-md text-body-md text-on-surface">Minor torque spikes detected during fastening.</p>
+</div>
+</div>
+<!-- Node 2 -->
+<div class="flex items-start gap-4 mb-8 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface border border-status-watch flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+<div class="w-3 h-3 rounded-full bg-status-watch"></div>
+</div>
+<div class="bg-surface-bright border border-status-watch/30 rounded p-3 flex-1">
+<h4 class="font-label-caps text-label-caps text-status-watch mb-1">STATION BEHAVIOR</h4>
+<p class="font-body-md text-body-md text-on-surface">Tooling recalibration required. Inconsistent application force.</p>
+</div>
+</div>
+<!-- Node 3 -->
+<div class="flex items-start gap-4 mb-8 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface border border-status-critical flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(225,29,72,0.3)]">
+<span class="material-symbols-outlined text-[16px] text-status-critical">warning</span>
+</div>
+<div class="bg-error-container/20 border border-status-critical/50 rounded p-3 flex-1">
+<h4 class="font-label-caps text-label-caps text-status-critical mb-1">QUALITY RISK</h4>
+<p class="font-body-md text-body-md text-on-surface font-medium">Elevated risk of incomplete seating causing alignment defects.</p>
+</div>
+</div>
+<!-- Node 4 -->
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface border border-status-predicted border-dashed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px] text-status-predicted">arrow_forward</span>
+</div>
+<div class="bg-surface-bright border border-outline-variant border-dashed rounded p-3 flex-1">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">POTENTIAL DOWNSTREAM IMPACT</h4>
+<p class="font-body-md text-body-md text-on-surface text-status-predicted font-medium">Potential failure at final assembly tolerance check (Station 12).</p>
+<button class="mt-3 px-4 py-1.5 bg-status-recommended text-white font-label-caps text-label-caps rounded flex items-center gap-2 hover:bg-opacity-90 transition-opacity w-fit">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                                    VIEW AI RECOMMENDATION
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple sidebar toggle for mobile
+        const openNavBtn = document.getElementById('openNavBtn');
+        const closeNavBtn = document.getElementById('closeNavBtn');
+        const sideNav = document.getElementById('sideNav');
+
+        if(openNavBtn && closeNavBtn && sideNav) {
+            openNavBtn.addEventListener('click', () => {
+                sideNav.classList.remove('-translate-x-full');
+            });
+            
+            closeNavBtn.addEventListener('click', () => {
+                sideNav.classList.add('-translate-x-full');
+            });
+        }
+    </script>
+</body></html>
